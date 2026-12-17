@@ -403,19 +403,62 @@ export function profileCard(
     }
     case "user-spotlight": {
       const project = projects!.top[0];
+      const big = h > 320;
+      // Share of every star the account's original repositories earned.
+      const share = projects!.stars
+        ? Math.min(1, project.stars / projects!.stars)
+        : 1;
+      const count = num(project.stars),
+        countSize = big ? 46 : 36,
+        countX = margin + (big ? 38 : 32),
+        // Taller cards keep the count under the name and list the runners-up below.
+        line = big ? top + 186 : bottom - 28,
+        barY = big ? line + 20 : bottom - 8,
+        first = barY + 58;
+      const rows = big
+        ? projects!.top.slice(1, 1 + Math.floor((bottom - first) / 34) + 1)
+        : [];
+      const runnersUp = rows
+        .map((repo, i) => {
+          const y = first + i * 34;
+          return (
+            box(margin, y - 23, span, 1, 0.14, 0) +
+            label(margin, y, "0" + (i + 2), 15) +
+            label(margin + 40, y, repo.name, 17, span - 140) +
+            label(end, y, num(repo.stars), 17, 90, "end") +
+            star(end - textWidth(num(repo.stars), 17, mono) - 22, y - 14, 15)
+          );
+        })
+        .join("");
       return (
         header() +
-        box(margin, top, span, height, 0.11, 18) +
-        label(margin + 23, mid - 54, "MOST STARRED", 16, span - 50) +
-        title(
-          margin + 22,
-          mid + 12,
-          project.name,
-          h > 320 ? 62 : 44,
-          span - 51,
+        label(margin, top + 22, "MOST STARRED REPOSITORY", 15) +
+        title(margin, top + (big ? 84 : 70), project.name, big ? 58 : 44) +
+        label(
+          margin,
+          top + (big ? 122 : 102),
+          "github.com/" + user.name + "/" + project.name,
+          17,
         ) +
-        star(margin + 22, mid + 40, 26) +
-        label(margin + 60, mid + 61, num(project.stars) + " stars", 21)
+        star(margin, line - (big ? 29 : 23), big ? 28 : 22) +
+        title(countX, line, count, countSize) +
+        label(
+          countX + textWidth(count, countSize, font) * 0.97 + 10,
+          line,
+          "stars",
+          19,
+        ) +
+        label(
+          end,
+          line,
+          Math.round(share * 100) + "% of all " + num(projects!.stars),
+          17,
+          240,
+          "end",
+        ) +
+        box(margin, barY, span, 8, 0.15, 4) +
+        box(margin, barY, Math.max(8, span * share), 8, 1, 4) +
+        runnersUp
       );
     }
     case "user-forks": {
