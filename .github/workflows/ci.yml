@@ -18,11 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
       - name: Lint and format
-        run: npx biome ci .
+        run: bunx biome ci .
       # The build also writes the route types that the type check reads.
-      - run: npm run build
-      - run: npm run typecheck
-      - run: npm test
+      - run: bun run build
+      - run: bun run typecheck
+      - run: bun run test

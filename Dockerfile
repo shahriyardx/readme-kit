@@ -1,7 +1,9 @@
 FROM node:22-alpine AS build
+# Bun installs and runs scripts; Node still runs Next.js, as in production.
+COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 COPY . .
 # Read at build time: the sponsor link is inlined into the browser bundle,
 # and the site URL makes absolute links for social previews and the sitemap.
@@ -9,7 +11,7 @@ ARG NEXT_PUBLIC_SPONSOR_URL=
 ARG BETTER_AUTH_URL=http://localhost:3000
 ENV BETTER_AUTH_URL=$BETTER_AUTH_URL
 ENV NEXT_PUBLIC_SPONSOR_URL=$NEXT_PUBLIC_SPONSOR_URL
-RUN npm run build
+RUN bun run build
 
 FROM node:22-alpine
 WORKDIR /app

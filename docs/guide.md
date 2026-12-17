@@ -4,11 +4,11 @@ Generate GitHub README graphics for a profile or a repository. Choose from 46 pr
 
 ## Run locally
 
-Use Node.js 22 or newer and npm.
+Use Node.js 22 or newer and [Bun](https://bun.com).
 
 ```sh
-npm ci
-npm run dev
+bun install
+bun run dev
 ```
 
 Open [localhost:3000](http://localhost:3000). The gallery opens on **Profile**. Paste a GitHub URL or enter `@username`, `username` or `owner/repository` in the generator and press Enter. You can also open a gallery directly with [a profile query](http://localhost:3000/?user=shadcn) or [a repository query](http://localhost:3000/?repo=vercel/next.js).
@@ -34,7 +34,7 @@ Localhost links work only on your machine. Use **Image host** to point the build
 
 The gallery, card editor and README builder share a [BoardUI](https://github.com/BoardUI/boardui) dashboard shell and sidebar adapted in [components/application](../src/components/application). The mobile drawer, dialogs, tabs, inputs, selects, switches, color picker and other controls live in [components/base](../src/components/base). The app uses Inter, [BoardUI theme tokens](../src/styles/theme.css), [typography](../src/styles/typography.css) and the Next.js Tailwind loader. [src/app/style.css](../src/app/style.css) defines the responsive gallery, preview and editor layouts.
 
-For additional controls, run `npx boardui add <component>` and review the generated changes. Keep the app’s existing CSS entry point. The copied BoardUI source is covered by [its MIT license](../licenses/BoardUI.txt).
+For additional controls, run `bunx boardui add <component>` and review the generated changes. Keep the app’s existing CSS entry point. The copied BoardUI source is covered by [its MIT license](../licenses/BoardUI.txt).
 
 ## GitHub sign-in and premium templates
 
@@ -44,7 +44,7 @@ Review [GitHub’s acceptable use policies](https://docs.github.com/en/site-poli
 
 ### Configure a deployment
 
-1. Create a PostgreSQL database. Set `DATABASE_URL` in the server environment or in an ignored `.env.local`. See [.env.example](../.env.example) for all variables. Run `npm run db:migrate` from the project root. Use `npm run db:generate` after editing [the Drizzle schema](../src/lib/schema.ts).
+1. Create a PostgreSQL database. Set `DATABASE_URL` in the server environment or in an ignored `.env.local`. See [.env.example](../.env.example) for all variables. Run `bun run db:migrate` from the project root. Use `bun run db:generate` after editing [the Drizzle schema](../src/lib/schema.ts).
 2. Set `BETTER_AUTH_URL` to the site origin, such as `https://readmekit.example`. Generate three separate values with `openssl rand -hex 32` for `BETTER_AUTH_SECRET`, `READMEKIT_SECRET` and `GITHUB_WEBHOOK_SECRET`. All instances need the same values. For existing deployments, reuse the original signing key. ReadmeKit still reads `BETTERGH_SECRET` when `READMEKIT_SECRET` is empty. Changing the key invalidates published premium embeds.
 3. Register a [GitHub OAuth app](https://github.com/settings/applications/new) with that homepage and the callback URL `https://readmekit.example/api/auth/callback/github`. Set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. Use separate credentials for localhost. [Better Auth](https://better-auth.com/docs/authentication/github) requests profile and email access. OAuth tokens are encrypted in PostgreSQL.
 4. Deploy with a public HTTPS URL. Under **Settings → Webhooks** for the public repository `shahriyardx/readme-kit`, add `https://readmekit.example/api/webhooks/github`. Select `application/json`, enter the same `GITHUB_WEBHOOK_SECRET`, enable SSL verification, and subscribe to **Stars** only. GitHub cannot deliver directly to localhost. Use a development webhook forwarder for local testing. A fork targeting a different repository should change `project` in [src/lib/access.ts](../src/lib/access.ts) and use a separate database.
@@ -56,7 +56,7 @@ Review [GitHub’s acceptable use policies](https://docs.github.com/en/site-poli
 - Better Auth links the account using the same numeric GitHub ID. If no state exists, the first authenticated gallery request calls [GitHub’s star check](https://docs.github.com/en/rest/activity/starring#check-if-a-repository-is-starred-by-the-authenticated-user) once. Both true and false results persist. Errors can be retried. Subsequent checks read PostgreSQL. A webhook arriving during that first lookup takes precedence.
 - The unlock dialog refreshes from ReadmeKit while visible. Returning to the tab and downloading premium designs also refresh access. Card renders never call GitHub for membership. Star events are applied in delivery order. Monitor failed or out-of-order deliveries and [redeliver missed events](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries) in order. GitHub does not retry failed deliveries automatically.
 - Premium SVG routes require a signature scoped to a source and template. Use **Copy Markdown** to get a signed URL. Presentation options remain editable. Existing signed links stay public after sign-out or unstar so readers can keep viewing published READMEs. Unsigned URLs for newly premium templates return 403. Existing users of those URLs need to copy a new link. The open-source renderer and exported files can still be used independently.
-- To run the integration test against a dedicated, migrated PostgreSQL database, set `TEST_DATABASE_URL` and run `npm test`. The test exercises Better Auth with mocked GitHub responses, webhook delivery, concurrent first visits and revocation. It skips when no test database is specified.
+- To run the integration test against a dedicated, migrated PostgreSQL database, set `TEST_DATABASE_URL` and run `bun run test`. The test exercises Better Auth with mocked GitHub responses, webhook delivery, concurrent first visits and revocation. It skips when no test database is specified.
 
 ## Embed a card
 
@@ -156,10 +156,10 @@ For example, `?theme=blueprint&accent=c1f974&size=square` changes the theme, acc
 ## Test and self-host
 
 ```sh
-npm test
-npm run typecheck
-npm run build
-npm start
+bun run test
+bun run typecheck
+bun run build
+bun run start
 ```
 
 Use a Node.js host with a public HTTPS address and outbound access to GitHub and its avatar service. The app needs server routes for its JSON and SVG responses. Open the deployed site to copy links with its public hostname. For a high-traffic instance, set request limits and cache image responses at the reverse proxy, keeping the full query string in the cache key.
