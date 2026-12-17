@@ -3,8 +3,11 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-# Inlined into the browser bundle, so it must be set at build time.
+# Read at build time: the sponsor link is inlined into the browser bundle,
+# and the site URL makes absolute links for social previews and the sitemap.
 ARG NEXT_PUBLIC_SPONSOR_URL=
+ARG BETTER_AUTH_URL=http://localhost:3000
+ENV BETTER_AUTH_URL=$BETTER_AUTH_URL
 ENV NEXT_PUBLIC_SPONSOR_URL=$NEXT_PUBLIC_SPONSOR_URL
 RUN npm run build
 
