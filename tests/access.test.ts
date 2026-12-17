@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac, randomBytes, randomUUID, randomInt } from "node:crypto";
-import { needsStar, project, starDesigns } from "../lib/access";
-import { allowedImage, signature } from "../lib/links";
-import { userCard, slugs } from "../lib/model";
+import { needsStar, project, starDesigns } from "../src/lib/access";
+import { allowedImage, signature } from "../src/lib/links";
+import { userCard, slugs } from "../src/lib/model";
 
 const origin = "http://localhost:3000";
 const secret = () => randomBytes(32).toString("hex");
@@ -67,11 +67,11 @@ test(
       GITHUB_WEBHOOK_SECRET: secret(),
       DATABASE_URL: process.env.TEST_DATABASE_URL,
     });
-    const { auth } = await import("../lib/auth");
-    const { POST: access } = await import("../app/api/access/route");
-    const { POST: hook } = await import("../app/api/webhooks/github/route");
-    const { db } = await import("../lib/db");
-    const { user, deliveries, membership } = await import("../lib/schema");
+    const { auth } = await import("../src/lib/auth");
+    const { POST: access } = await import("../src/app/api/access/route");
+    const { POST: hook } = await import("../src/app/api/webhooks/github/route");
+    const { db } = await import("../src/lib/db");
+    const { user, deliveries, membership } = await import("../src/lib/schema");
     const { inArray } = await import("drizzle-orm");
     const ids = Array.from({ length: 4 }, () => randomInt(10 ** 11, 10 ** 12));
     const emails = ids.map((id) => id + "@readmekit.invalid");

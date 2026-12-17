@@ -1,9 +1,9 @@
-import { layoutsFor } from "../lib/layouts";
-import { parseDraft } from "../lib/readme";
-import { starSeries, starHistory } from "../lib/history";
+import { layoutsFor } from "../src/lib/layouts";
+import { parseDraft } from "../src/lib/readme";
+import { starSeries, starHistory } from "../src/lib/history";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { draw, milestone } from "../lib/draw";
+import { draw, milestone } from "../src/lib/draw";
 import {
   cards,
   slugs,
@@ -21,15 +21,15 @@ import {
   type Size,
   imagePath,
   themes,
-} from "../lib/model";
-import example from "../lib/example.json";
-import { fitLines, textWidth } from "../lib/typography";
+} from "../src/lib/model";
+import example from "../src/lib/example.json";
+import { fitLines, textWidth } from "../src/lib/typography";
 import {
   publicProjects,
   parseContributions,
   sourceProjects,
-} from "../lib/account";
-import { activityStats } from "../lib/user-art";
+} from "../src/lib/account";
+import { activityStats } from "../src/lib/user-art";
 const account: Account = {
   kind: "user",
   name: "example",
@@ -520,7 +520,7 @@ test("rounded corners are transparent in raster exports for every aspect ratio a
 });
 
 test("profile charts use measured windows and hide when the history is too short", async () => {
-  const { strongestWeek } = await import("../lib/profile-cards");
+  const { strongestWeek } = await import("../src/lib/profile-cards");
   assert.deepEqual(strongestWeek([0, 4, 1, 1, 1, 1, 1, 4, 0]), {
     start: 1,
     best: 13,

@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
-import { GET } from "../app/icons/[file]/route";
-import { logoSVG, technologyMark } from "../lib/profile-icon-svg";
-import { detectNetwork, iconPath, networkKeys } from "../lib/profile-icons";
+import { GET } from "../src/app/icons/[file]/route";
+import { logoSVG, technologyMark } from "../src/lib/profile-icon-svg";
+import { detectNetwork, iconPath, networkKeys } from "../src/lib/profile-icons";
 import {
   sectionMarkdown,
   validProfileSection,
   type ProfileSection,
-} from "../lib/readme-sections";
-import { parseDraft } from "../lib/readme";
+} from "../src/lib/readme-sections";
+import { parseDraft } from "../src/lib/readme";
 import {
   defaults,
   fromQuery,
@@ -18,8 +18,8 @@ import {
   sizes,
   type Size,
   type Account,
-} from "../lib/model";
-import { draw } from "../lib/draw";
+} from "../src/lib/model";
+import { draw } from "../src/lib/draw";
 
 const names = [
   "JavaScript",
@@ -216,10 +216,10 @@ test("None removes both the tile and cached white badges across all card sizes",
 });
 
 test("custom stacks work without GitHub languages and preserve order, shape and color mode", async () => {
-  const { technology, technologies } = await import("../lib/profile-icon-svg");
-  const { available, resetOptions } = await import("../lib/model");
-  const { renderReadme } = await import("../lib/readme");
-  const { validStack, parseStack } = await import("../lib/stack");
+  const { technology, technologies } = await import("../src/lib/profile-icon-svg");
+  const { available, resetOptions } = await import("../src/lib/model");
+  const { renderReadme } = await import("../src/lib/readme");
+  const { validStack, parseStack } = await import("../src/lib/stack");
   const i = slugs.indexOf("user-tools");
   const user: Account = {
     kind: "user",
@@ -294,8 +294,8 @@ test("custom stacks work without GitHub languages and preserve order, shape and 
 });
 
 test("custom logo links only resolve public GitHub raster files", async (t) => {
-  const { githubFile, validStack } = await import("../lib/stack");
-  const { resolveTechnology } = await import("../lib/stack-server");
+  const { githubFile, validStack } = await import("../src/lib/stack");
+  const { resolveTechnology } = await import("../src/lib/stack-server");
   const ref = "demo/project/main/assets/mark.png";
   assert.equal(
     githubFile("https://github.com/demo/project/blob/main/assets/mark.png"),

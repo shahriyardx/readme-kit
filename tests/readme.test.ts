@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { needsStar } from "../lib/access";
-import example from "../lib/example.json";
+import { needsStar } from "../src/lib/access";
+import example from "../src/lib/example.json";
 import {
   type Account,
   defaults,
   imagePath,
   slugs,
   type Source,
-} from "../lib/model";
+} from "../src/lib/model";
 import {
   templates,
   starter,
@@ -17,7 +17,7 @@ import {
   graphic,
   parseDraft,
   type Section,
-} from "../lib/readme";
+} from "../src/lib/readme";
 
 const host = "https://images.example.org";
 const profile: Account = {

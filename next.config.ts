@@ -18,6 +18,7 @@ const editorialFont = readFileSync(
 const config: NextConfig = {
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"] } } },
   serverExternalPackages: ["simple-icons"],
+  output: "standalone",
   devIndicators: false,
   poweredByHeader: false,
   env: { READMEKIT_FONT: font, READMEKIT_SERIF: editorialFont },
