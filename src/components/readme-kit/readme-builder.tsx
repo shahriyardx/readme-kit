@@ -352,13 +352,18 @@ export default function ReadmeBuilder({
       ? source.name + "/" + source.name
       : source.name;
     try {
-      const response = await fetch(
-        "https://api.github.com/repos/" + repo + "/readme",
-        { headers: { Accept: "application/vnd.github.raw+json" } },
-      );
-      if (response.status === 404)
-        throw new Error(repo + " has no README yet.");
-      if (!response.ok)
+      // Raw files have no API rate limit. The name is case sensitive there.
+      let response: Response | undefined;
+      for (const name of ["README.md", "readme.md", "Readme.md"]) {
+        response = await fetch(
+          "https://raw.githubusercontent.com/" + repo + "/HEAD/" + name,
+          { cache: "no-store" },
+        );
+        if (response.status !== 404) break;
+      }
+      if (response?.status === 404)
+        throw new Error(repo + " has no README.md yet.");
+      if (!response?.ok)
         throw new Error("GitHub did not send the README. Try again later.");
       load(await response.text());
       setNotice(
