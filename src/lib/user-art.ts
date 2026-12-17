@@ -83,6 +83,45 @@ export function userArt(
         );
       })
       .join("");
+  // Tall cards list their numbers in rows so they fill the height.
+  const metricList = (
+    values: [string, number | string][],
+    from: number,
+    to: number,
+  ) => {
+    const step = (to - from) / values.length;
+    return values
+      .map(([label, value], i) => {
+        const y = from + step * (i + 0.5);
+        return (
+          (i ? rule(from + step * i) : "") +
+          text(
+            inset,
+            y + 8,
+            label,
+            square ? 24 : 21,
+            550,
+            fg,
+            font,
+            -0.3,
+            span * 0.6,
+          ) +
+          text(
+            end,
+            y + 16,
+            format(value),
+            Math.min(square ? 54 : 46, step * 0.55),
+            750,
+            fg,
+            font,
+            -1.4,
+            span * 0.4,
+            "end",
+          )
+        );
+      })
+      .join("");
+  };
   const days = u.contributions || [],
     stats = activityStats(days);
   const period = days.length
@@ -157,6 +196,38 @@ export function userArt(
         bottom - 34,
         tall ? 48 : 36,
       );
+    if (o.hideHeader && tall) {
+      const size = square ? 38 : 34;
+      const lines = fitLines(u.bio || "GitHub profile", span, size, 3);
+      const from = inset + 24 + lines.length * size * 1.3;
+      return (
+        lines
+          .map((line, i) =>
+            text(
+              inset,
+              inset + size + i * size * 1.3,
+              line,
+              size,
+              650,
+              fg,
+              font,
+              -0.55,
+              span,
+            ),
+          )
+          .join("") +
+        rule(from) +
+        metricList(
+          [
+            ["Public repos", u.repos],
+            ["Followers", u.followers],
+            ["Following", u.following],
+          ],
+          from,
+          bottom + 6,
+        )
+      );
+    }
     if (o.hideHeader) {
       const size = tall ? 34 : 28;
       const lines = fitLines(
@@ -514,7 +585,11 @@ export function userArt(
             ? format(stats.total) + " contributions"
             : "Open source",
       ) +
-      metricRow(metrics, mid + 3, tall ? 50 : 39) +
+      (tall
+        ? metricList(metrics, top + 50, bottom - 38)
+        : o.hideHeader
+          ? metricRow(metrics, mid + 14, 50)
+          : metricRow(metrics, mid + 3, 39)) +
       note(recap || streak ? period : "Public repositories · excludes forks");
   }
   return wrap(header + body);
