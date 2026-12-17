@@ -1,36 +1,35 @@
-import { editorial } from "./editorial";
-import { milestone } from "./layout-data";
-import { variant, frame } from "./variants";
-import { visualCard, collection } from "./collection";
 import { backdrop } from "./backdrop";
+import { collection, visualCard } from "./collection";
+import { editorial } from "./editorial";
+import { badgeImage, extra, listCard, type Painter } from "./extra";
 import { portrait } from "./images";
-import { userArt } from "./user-art";
-import { extra, badgeImage, listCard, type Painter } from "./extra";
+import { milestone } from "./layout-data";
 import {
-  cornerRadius,
   available,
   badge,
-  slugs,
-  sizes,
   banner,
   cards,
-  groups,
+  cornerRadius,
   displayTitle,
-  palettes,
-  themes,
-  type Options,
-  type Source,
+  groups,
   isAccount,
+  type Options,
+  palettes,
+  type Source,
+  sizes,
+  slugs,
+  themes,
 } from "./model";
-
 import {
+  excerpt,
+  fitText,
   mono,
   sans,
-  textWidth,
-  fitText,
   squareHeadline,
-  excerpt,
+  textWidth,
 } from "./typography";
+import { userArt } from "./user-art";
+import { frame, variant } from "./variants";
 
 const arr = (count: number, f: (index: number) => string) =>
   Array.from({ length: count }, (_, i) => f(i)).join("");
@@ -41,8 +40,9 @@ const compact = (n: number) =>
   })
     .format(n)
     .toLowerCase();
-const escape = (value: string) =>
+const escapeXml = (value: string) =>
   value
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: strips control characters from untrusted text.
     .replace(/[\u0000-\u001f]/g, " ")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -66,6 +66,7 @@ function wrap(title: string, n: number) {
     second.length > n ? second.slice(0, n).match(/^(.+[.!?])(?: |$)/) : null;
   return [trim(first, n), sentence?.[1] || trim(second, n)];
 }
+
 export { milestone };
 export function draw(r: Source, k: number, o: Options) {
   const s = o.theme;
@@ -103,7 +104,7 @@ export function draw(r: Source, k: number, o: Options) {
     anchor = "start",
   ) => {
     ({ t, size, space } = fitText(t, size, type, space, max));
-    return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="${weight}" font-family="${type}" letter-spacing="${space}">${escape(t)}</text>`;
+    return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="${weight}" font-family="${type}" letter-spacing="${space}">${escapeXml(t)}</text>`;
   };
   const star = (x: number, y: number, w: number, c = ink) =>
     `<path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z" transform="translate(${x} ${y}) scale(${w / 24})" fill="${c}" stroke-linejoin="round" stroke="${c}"/>`;
@@ -157,7 +158,7 @@ export function draw(r: Source, k: number, o: Options) {
       );
   const radius = cornerRadius(k, o.radius);
   const svg = (content: string) =>
-    `<svg width="${dimension.width}" height="${dimension.height}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><title>${escape(cards[k] + " · " + (isAccount(r) ? "@" : "") + r.name + " · " + themes[s])}</title>${style}<defs><clipPath id="card-corners"><rect width="${w}" height="${h}" rx="${radius}"/></clipPath></defs><g clip-path="url(#card-corners)">${art}${content}</g></svg>`;
+    `<svg width="${dimension.width}" height="${dimension.height}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><title>${escapeXml(cards[k] + " · " + (isAccount(r) ? "@" : "") + r.name + " · " + themes[s])}</title>${style}<defs><clipPath id="card-corners"><rect width="${w}" height="${h}" rx="${radius}"/></clipPath></defs><g clip-path="url(#card-corners)">${art}${content}</g></svg>`;
   if (isEditorial) return svg(editorial(r, o, painter, avatar, w, h));
   if (o.layout === "split" || o.layout === "byline") {
     return svg(

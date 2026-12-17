@@ -1,5 +1,6 @@
 "use client";
 
+import type { ColorPickerProps as AriaColorPickerProps } from "react-aria-components";
 import {
   ColorArea as AriaColorArea,
   ColorField as AriaColorField,
@@ -12,9 +13,8 @@ import {
   Input as AriaInput,
   SliderTrack as AriaSliderTrack,
 } from "react-aria-components";
-import type { ColorPickerProps as AriaColorPickerProps } from "react-aria-components";
-import { Popover, PopoverTrigger } from "@/components/base/popover/popover";
 import type { PopoverProps } from "@/components/base/popover/popover";
+import { Popover, PopoverTrigger } from "@/components/base/popover/popover";
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 import { cx } from "@/utils/cx";
 
@@ -47,7 +47,8 @@ const THUMB = [
 ].join(" ");
 
 /** The inset hairline that keeps light colours from melting into the page. */
-const HAIRLINE = "pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]";
+const HAIRLINE =
+  "pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]";
 
 const CHECKERBOARD =
   "bg-[repeating-conic-gradient(#e6e6e6_0%_25%,#ffffff_0%_50%)] bg-[length:8px_8px] dark:bg-[repeating-conic-gradient(#3a3a3a_0%_25%,#262626_0%_50%)]";
@@ -63,7 +64,9 @@ function Editor({ showAlpha = false, swatches, className }: EditorProps) {
   const localize = useTemplateCopy();
 
   return (
-    <div className={cx("flex w-[228px] max-w-full flex-col gap-2.5", className)}>
+    <div
+      className={cx("flex w-[228px] max-w-full flex-col gap-2.5", className)}
+    >
       <AriaColorArea
         colorSpace="hsb"
         xChannel="saturation"
@@ -94,7 +97,10 @@ function Editor({ showAlpha = false, swatches, className }: EditorProps) {
 
       <div className="flex items-center gap-2">
         <AriaColorSwatch className="relative size-8 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" />
-        <AriaColorField aria-label={localize("Hex color")} className="min-w-0 flex-1">
+        <AriaColorField
+          aria-label={localize("Hex color")}
+          className="min-w-0 flex-1"
+        >
           <AriaInput
             dir="ltr"
             spellCheck={false}
@@ -116,7 +122,10 @@ function Editor({ showAlpha = false, swatches, className }: EditorProps) {
       </div>
 
       {swatches?.length ? (
-        <AriaColorSwatchPicker aria-label={localize("Presets")} className="grid grid-cols-7 gap-1.5 pt-0.5">
+        <AriaColorSwatchPicker
+          aria-label={localize("Presets")}
+          className="grid grid-cols-7 gap-1.5 pt-0.5"
+        >
           {swatches.map((swatch) => (
             <AriaColorSwatchPickerItem
               key={swatch}
@@ -140,7 +149,8 @@ function Editor({ showAlpha = false, swatches, className }: EditorProps) {
   );
 }
 
-export interface ColorPickerProps extends Omit<AriaColorPickerProps, "children"> {
+export interface ColorPickerProps
+  extends Omit<AriaColorPickerProps, "children"> {
   /** Add an opacity rail. Default false. */
   showAlpha?: boolean;
   /** Preset colours, as CSS colour strings, in a row under the editor. */
@@ -149,7 +159,12 @@ export interface ColorPickerProps extends Omit<AriaColorPickerProps, "children">
   className?: string;
 }
 
-export function ColorPicker({ showAlpha, swatches, className, ...props }: ColorPickerProps) {
+export function ColorPicker({
+  showAlpha,
+  swatches,
+  className,
+  ...props
+}: ColorPickerProps) {
   return (
     <AriaColorPicker {...props}>
       <Editor showAlpha={showAlpha} swatches={swatches} className={className} />
@@ -193,8 +208,17 @@ export function ColorWell({
         >
           <AriaColorSwatch className="size-full rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" />
         </button>
-        <Popover aria-label={label} placement={placement} className="w-[248px] rounded-3xl" dialogClassName="p-1">
-          <Editor showAlpha={showAlpha} swatches={swatches} className={cx("w-full", className)} />
+        <Popover
+          aria-label={label}
+          placement={placement}
+          className="w-[248px] rounded-3xl"
+          dialogClassName="p-1"
+        >
+          <Editor
+            showAlpha={showAlpha}
+            swatches={swatches}
+            className={cx("w-full", className)}
+          />
         </Popover>
       </PopoverTrigger>
     </AriaColorPicker>

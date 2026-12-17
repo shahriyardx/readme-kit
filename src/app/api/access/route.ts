@@ -1,8 +1,8 @@
+import { type Access, needsStar } from "@/lib/access";
 import { auth } from "@/lib/auth";
+import { signature } from "@/lib/links";
 import { premium } from "@/lib/membership";
 import { parseRepo, parseUser, slugs, userCard } from "@/lib/model";
-import { type Access, needsStar } from "@/lib/access";
-import { signature } from "@/lib/links";
 
 const reply = (data: Access, status = 200) =>
   Response.json(data, {

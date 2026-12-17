@@ -1,23 +1,24 @@
 "use client";
 
-import { useDirection } from "@/components/foundations/direction/direction";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentType, ReactNode, Ref } from "react";
-import {
-  Tab as AriaTab,
-  TabList as AriaTabList,
-  TabPanel as AriaTabPanel,
-  Tabs as AriaTabs,
-} from "react-aria-components";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type {
   TabListProps as AriaTabListProps,
   TabPanelProps as AriaTabPanelProps,
   TabProps as AriaTabProps,
   TabsProps as AriaTabsProps,
 } from "react-aria-components";
+import {
+  Tab as AriaTab,
+  TabList as AriaTabList,
+  TabPanel as AriaTabPanel,
+  Tabs as AriaTabs,
+} from "react-aria-components";
+import { useDirection } from "@/components/foundations/direction/direction";
 import { cx } from "@/utils/cx";
 
-const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
  * Figma source: Board UI → Tab (node 3793:2942).
@@ -67,7 +68,11 @@ export interface TabListProps<T extends object> extends AriaTabListProps<T> {
 
 type Underline = { left: number; width: number };
 
-export function TabList<T extends object>({ className, ref, ...props }: TabListProps<T>) {
+export function TabList<T extends object>({
+  className,
+  ref,
+  ...props
+}: TabListProps<T>) {
   const direction = useDirection();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [underline, setUnderline] = useState<Underline | null>(null);
@@ -76,19 +81,36 @@ export function TabList<T extends object>({ className, ref, ...props }: TabListP
     const el = wrapperRef.current;
     if (!el) return;
     const measure = () => {
-      const selected = el.querySelector<HTMLElement>("[role='tab'][data-selected]");
+      const selected = el.querySelector<HTMLElement>(
+        "[role='tab'][data-selected]",
+      );
       if (selected) {
-        setUnderline({ left: selected.offsetLeft, width: selected.offsetWidth });
+        setUnderline({
+          left: selected.offsetLeft,
+          width: selected.offsetWidth,
+        });
       }
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     // Labels and fonts can change width without resizing the full tab strip.
-    const observeTabs = () => el.querySelectorAll("[role='tab']").forEach(tab => ro.observe(tab));
+    const observeTabs = () =>
+      el.querySelectorAll("[role='tab']").forEach((tab) => {
+        ro.observe(tab);
+      });
     observeTabs();
-    const mo = new MutationObserver(() => { observeTabs(); measure(); });
-    mo.observe(el, { attributes: true, childList: true, characterData: true, subtree: true, attributeFilter: ["data-selected"] });
+    const mo = new MutationObserver(() => {
+      observeTabs();
+      measure();
+    });
+    mo.observe(el, {
+      attributes: true,
+      childList: true,
+      characterData: true,
+      subtree: true,
+      attributeFilter: ["data-selected"],
+    });
     return () => {
       mo.disconnect();
       ro.disconnect();
@@ -130,7 +152,14 @@ export interface TabProps extends Omit<AriaTabProps, "children"> {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function Tab({ className, children, icon: Icon, count, ref, ...props }: TabProps) {
+export function Tab({
+  className,
+  children,
+  icon: Icon,
+  count,
+  ref,
+  ...props
+}: TabProps) {
   return (
     <AriaTab
       ref={ref}

@@ -1,19 +1,20 @@
 "use client";
 
-import { useDirection } from "@/components/foundations/direction/direction";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode, Ref } from "react";
-import {
-  ToggleButton as AriaToggleButton,
-  ToggleButtonGroup as AriaToggleButtonGroup,
-} from "react-aria-components";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type {
   ToggleButtonGroupProps as AriaToggleButtonGroupProps,
   ToggleButtonProps as AriaToggleButtonProps,
 } from "react-aria-components";
+import {
+  ToggleButton as AriaToggleButton,
+  ToggleButtonGroup as AriaToggleButtonGroup,
+} from "react-aria-components";
+import { useDirection } from "@/components/foundations/direction/direction";
 import { cx } from "@/utils/cx";
 
-const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
  * Figma source: Board UI → dashboard 1 Weekly/Monthly/Yearly switch
@@ -38,7 +39,10 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
 export type SegmentedControlVariant = "solid" | "plain";
 
 export interface SegmentedControlProps
-  extends Omit<AriaToggleButtonGroupProps, "selectionMode" | "disallowEmptySelection"> {
+  extends Omit<
+    AriaToggleButtonGroupProps,
+    "selectionMode" | "disallowEmptySelection"
+  > {
   children?: ReactNode;
   variant?: SegmentedControlVariant;
   ref?: Ref<HTMLDivElement>;
@@ -46,7 +50,13 @@ export interface SegmentedControlProps
 
 type Thumb = { left: number; top: number; width: number; height: number };
 
-export function SegmentedControl({ className, children, variant = "solid", ref, ...props }: SegmentedControlProps) {
+export function SegmentedControl({
+  className,
+  children,
+  variant = "solid",
+  ref,
+  ...props
+}: SegmentedControlProps) {
   const direction = useDirection();
   const innerRef = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState<Thumb | null>(null);
@@ -68,10 +78,22 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    const observeItems = () => el.querySelectorAll("button").forEach(item => ro.observe(item));
+    const observeItems = () =>
+      el.querySelectorAll("button").forEach((item) => {
+        ro.observe(item);
+      });
     observeItems();
-    const mo = new MutationObserver(() => { observeItems(); measure(); });
-    mo.observe(el, { attributes: true, childList: true, characterData: true, subtree: true, attributeFilter: ["data-selected"] });
+    const mo = new MutationObserver(() => {
+      observeItems();
+      measure();
+    });
+    mo.observe(el, {
+      attributes: true,
+      childList: true,
+      characterData: true,
+      subtree: true,
+      attributeFilter: ["data-selected"],
+    });
     return () => {
       mo.disconnect();
       ro.disconnect();
@@ -114,7 +136,8 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
   );
 }
 
-export interface SegmentedControlItemProps extends Omit<AriaToggleButtonProps, "children"> {
+export interface SegmentedControlItemProps
+  extends Omit<AriaToggleButtonProps, "children"> {
   children?: ReactNode;
   ref?: Ref<HTMLButtonElement>;
 }

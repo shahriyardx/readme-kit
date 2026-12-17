@@ -16,25 +16,31 @@ export async function POST(req: Request) {
   const event = req.headers.get("x-github-event");
   if (event !== "star") return new Response(null, { status: 204 });
   const delivery = req.headers.get("x-github-delivery");
-  let body;
+  // Untrusted JSON: every field is checked below before use.
+  let body: {
+    action?: unknown;
+    repository?: { full_name?: unknown };
+    sender?: { id?: unknown };
+  } | null;
   try {
     body = JSON.parse(raw.toString());
   } catch {
     return new Response(null, { status: 400 });
   }
-  if (
-    typeof body?.repository?.full_name !== "string" ||
-    body.repository.full_name.toLowerCase() !== project
-  )
+  const repository = body?.repository?.full_name;
+  if (typeof repository !== "string" || repository.toLowerCase() !== project)
     return new Response(null, { status: 403 });
+  const sender = body?.sender?.id;
+  const action = body?.action;
   if (
     !delivery ||
     delivery.length > 128 ||
-    !Number.isSafeInteger(body.sender?.id) ||
-    body.sender.id <= 0 ||
-    !["created", "deleted"].includes(body.action)
+    typeof sender !== "number" ||
+    !Number.isSafeInteger(sender) ||
+    sender <= 0 ||
+    (action !== "created" && action !== "deleted")
   )
     return new Response(null, { status: 400 });
-  await starEvent(String(body.sender.id), body.action === "created", delivery);
+  await starEvent(String(sender), action === "created", delivery);
   return new Response(null, { status: 204 });
 }

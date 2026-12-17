@@ -29,19 +29,22 @@ async function readIcon(file: string) {
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
-      if ((length += value.length) > limit) {
+      length += value.length;
+      if (length > limit) {
         await reader.cancel();
         return;
       }
       parts.push(value);
     }
     const data = Buffer.concat(parts);
-    if (!(
-      data.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")) ||
-      data.readUInt16BE(0) === 0xffd8 ||
-      (data.toString("ascii", 0, 4) === "RIFF" &&
-        data.toString("ascii", 8, 12) === "WEBP")
-    ))
+    if (
+      !(
+        data.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")) ||
+        data.readUInt16BE(0) === 0xffd8 ||
+        (data.toString("ascii", 0, 4) === "RIFF" &&
+          data.toString("ascii", 8, 12) === "WEBP")
+      )
+    )
       return;
     const png = await sharp(data, { limitInputPixels: 4096 * 4096 })
       .rotate()

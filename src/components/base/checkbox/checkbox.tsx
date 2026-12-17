@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import { Checkbox as AriaCheckbox } from "react-aria-components";
 import type { CheckboxProps as AriaCheckboxProps } from "react-aria-components";
+import { Checkbox as AriaCheckbox } from "react-aria-components";
 import { cx } from "@/utils/cx";
-import { CheckboxGlyph, checkboxSizes } from "./checkbox-glyph";
 import type { CheckboxSize } from "./checkbox-glyph";
+import { CheckboxGlyph, checkboxSizes } from "./checkbox-glyph";
 
 /**
  * Figma source: Board UI → Checkbox (node 3699:2557 family; used in
@@ -34,7 +34,13 @@ export interface CheckboxProps extends Omit<AriaCheckboxProps, "children"> {
   ref?: Ref<HTMLLabelElement>;
 }
 
-export function Checkbox({ className, children, size = "md", ref, ...props }: CheckboxProps) {
+export function Checkbox({
+  className,
+  children,
+  size = "md",
+  ref,
+  ...props
+}: CheckboxProps) {
   const s = checkboxSizes[size];
 
   return (

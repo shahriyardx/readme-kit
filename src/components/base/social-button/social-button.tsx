@@ -1,10 +1,15 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode, Ref } from "react";
-import { cx, sortCx } from "@/utils/cx";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactNode,
+  Ref,
+} from "react";
 import { SOCIAL_COLOR_LOGOS } from "@/components/base/social-button/social-color-logos";
 import {
   SOCIAL_PROVIDERS,
   type SocialProvider,
 } from "@/components/base/social-button/social-providers";
+import { cx, sortCx } from "@/utils/cx";
 
 /**
  * Sign-in button for a third-party provider — 24 of them, from Google and
@@ -126,7 +131,10 @@ const styles = sortCx({
   },
 });
 
-export function SocialButton({ href, ...props }: SocialButtonProps | SocialButtonLinkProps) {
+export function SocialButton({
+  href,
+  ...props
+}: SocialButtonProps | SocialButtonLinkProps) {
   const {
     brand,
     config,
@@ -157,7 +165,12 @@ export function SocialButton({ href, ...props }: SocialButtonProps | SocialButto
       : undefined;
 
   const glyph = custom ? (
-    <span className={cx(styles.glyph[size], "inline-flex items-center justify-center")}>
+    <span
+      className={cx(
+        styles.glyph[size],
+        "inline-flex items-center justify-center",
+      )}
+    >
       {config?.icon}
     </span>
   ) : colorLogo ? (
@@ -170,6 +183,7 @@ export function SocialButton({ href, ...props }: SocialButtonProps | SocialButto
       )}
       // The mark carries its own fills, so it goes in as markup. This is a
       // build-time constant from this repo, never caller- or user-supplied.
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: trusted bundled SVG markup, see above.
       dangerouslySetInnerHTML={{ __html: colorLogo.body }}
     />
   ) : (
@@ -188,7 +202,9 @@ export function SocialButton({ href, ...props }: SocialButtonProps | SocialButto
   const content = (
     <>
       {glyph}
-      {iconOnly ? null : <span className="truncate">{children ?? `Continue with ${label}`}</span>}
+      {iconOnly ? null : (
+        <span className="truncate">{children ?? `Continue with ${label}`}</span>
+      )}
     </>
   );
 
@@ -208,7 +224,8 @@ export function SocialButton({ href, ...props }: SocialButtonProps | SocialButto
     // derived brands need the brightness shift instead.
     systemFill
       ? "bg-button-primary"
-      : appearance === "colorful" && "hover:brightness-[1.06] active:brightness-95",
+      : appearance === "colorful" &&
+          "hover:brightness-[1.06] active:brightness-95",
     fullWidth && !iconOnly && "w-full",
     className,
   );

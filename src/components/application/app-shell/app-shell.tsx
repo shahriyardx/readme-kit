@@ -1,21 +1,21 @@
 "use client";
 
-// Adapted from BoardUI's app-shell. Each workspace shares the navigation,
-// source selector and account menu. The shell owns mobile drawer focus.
-import { useState, type ReactNode } from "react";
 import {
-  RiMenuLine,
-  RiMoonLine,
-  RiSunLine,
-  RiStarLine,
   RiBookOpenLine,
   RiHeartLine,
+  RiMenuLine,
+  RiMoonLine,
+  RiStarLine,
+  RiSunLine,
 } from "@remixicon/react";
+// Adapted from BoardUI's app-shell. Each workspace shares the navigation,
+// source selector and account menu. The shell owns mobile drawer focus.
+import { type ReactNode, useState } from "react";
 import { DashboardSidebar } from "@/components/application/dashboard/dashboard-sidebar";
 import { Button, ButtonLink } from "@/components/base/buttons/button";
 import { Drawer, DrawerHeader } from "@/components/base/drawer/drawer";
 import { SocialButton } from "@/components/base/social-button/social-button";
-import { projectUrl, sponsorUrl, type Access } from "@/lib/access";
+import { type Access, projectUrl, sponsorUrl } from "@/lib/access";
 
 export function AppShell({
   title,

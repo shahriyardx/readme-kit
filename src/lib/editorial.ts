@@ -1,6 +1,6 @@
-import { isAccount, type Options, type Source } from "./model";
-import { serif, fitLines } from "./typography";
 import type { Painter } from "./extra";
+import { isAccount, type Options, type Source } from "./model";
+import { fitLines, serif } from "./typography";
 
 const total = (counts: number[]) => counts.reduce((sum, n) => sum + n, 0);
 const fmt = (n: string | number) => n.toLocaleString("en-US");

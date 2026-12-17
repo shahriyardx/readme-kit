@@ -1,13 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
+import type { SliderProps as AriaSliderProps } from "react-aria-components";
 import {
   Label as AriaLabel,
   Slider as AriaSlider,
   SliderThumb as AriaSliderThumb,
   SliderTrack as AriaSliderTrack,
 } from "react-aria-components";
-import type { SliderProps as AriaSliderProps } from "react-aria-components";
 import { cx } from "@/utils/cx";
 
 type SliderValue = number | number[];
@@ -133,10 +133,16 @@ function SliderBase<T extends SliderValue>({
                             "flex items-center justify-center bg-control-indicator-background",
                             "shadow-[0_2px_4px_rgb(0_0_0/0.10),inset_0_1px_0_rgb(255_255_255/0.8)]",
                             "transition-[scale,box-shadow,border-color] duration-150 ease",
-                            isThumbHovered && !isDragging && "scale-105 border-border-button-hover",
-                            isDragging && "z-20 scale-110 border-accent-500 shadow-[0_3px_8px_color-mix(in_srgb,var(--color-accent-600)_22%,transparent)]",
-                            isFocusVisible && "ring-2 ring-border-focus-ring ring-offset-2",
-                            isDisabled ? "cursor-not-allowed" : "cursor-grab active:cursor-grabbing",
+                            isThumbHovered &&
+                              !isDragging &&
+                              "scale-105 border-border-button-hover",
+                            isDragging &&
+                              "z-20 scale-110 border-accent-500 shadow-[0_3px_8px_color-mix(in_srgb,var(--color-accent-600)_22%,transparent)]",
+                            isFocusVisible &&
+                              "ring-2 ring-border-focus-ring ring-offset-2",
+                            isDisabled
+                              ? "cursor-not-allowed"
+                              : "cursor-grab active:cursor-grabbing",
                           )
                         }
                       >
@@ -150,7 +156,8 @@ function SliderBase<T extends SliderValue>({
                                   "flex h-7 min-w-8 items-center justify-center rounded-lg border border-border-button-default",
                                   "bg-background-primary-default px-2 text-caption-1-medium whitespace-nowrap text-text-primary shadow-xs",
                                   "transition-[translate,box-shadow] duration-150 ease",
-                                  (isDragging || isFocused) && "-translate-y-0.5 shadow-dropdown",
+                                  (isDragging || isFocused) &&
+                                    "-translate-y-0.5 shadow-dropdown",
                                 )}
                               >
                                 {valueLabel}

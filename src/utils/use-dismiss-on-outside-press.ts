@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * React Aria's `Popover` couples "non-modal" with "not dismissable on
@@ -26,7 +26,8 @@ export function useDismissOnOutsidePress(
     };
 
     document.addEventListener("pointerdown", handlePointerDown, true);
-    return () => document.removeEventListener("pointerdown", handlePointerDown, true);
+    return () =>
+      document.removeEventListener("pointerdown", handlePointerDown, true);
   }, [isOpen, onDismiss, refs]);
 }
 
@@ -63,7 +64,8 @@ export function useTriggerToggle(
     };
 
     document.addEventListener("pointerdown", handlePointerDown, true);
-    return () => document.removeEventListener("pointerdown", handlePointerDown, true);
+    return () =>
+      document.removeEventListener("pointerdown", handlePointerDown, true);
   }, [isOpen, triggerRef]);
 
   return (next: boolean) => {

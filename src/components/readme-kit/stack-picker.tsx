@@ -1,13 +1,14 @@
-import { useState, useEffect, useRef } from "react";
 import {
   RiAddLine,
-  RiArrowUpLine,
   RiArrowDownLine,
+  RiArrowUpLine,
   RiCloseLine,
 } from "@remixicon/react";
-import { SearchField } from "@/components/base/search-field/search-field";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
+import { SearchField } from "@/components/base/search-field/search-field";
+import { iconPath } from "@/lib/profile-icons";
 import {
   customLimit,
   githubFile,
@@ -16,7 +17,6 @@ import {
   validStack,
 } from "@/lib/stack";
 import { getTechnology } from "@/lib/stack-client";
-import { iconPath } from "@/lib/profile-icons";
 
 function Mark({ item }: { item: string }) {
   const [png, setPng] = useState("");
@@ -90,10 +90,12 @@ export function TechnologyList({
       <div
         ref={list}
         className="mt-2 grid grid-cols-2 gap-1 max-h-36 overflow-y-auto"
+        role="group"
         aria-label="Available technologies"
       >
         {results.slice(0, count).map((name) => (
           <button
+            type="button"
             key={name}
             aria-label={"Add " + name}
             title={name}
@@ -122,6 +124,7 @@ export function TechnologyList({
         )}
         {results.length > count && (
           <button
+            type="button"
             className="col-span-2 text-accent-600 text-caption-1-medium p-1"
             onClick={() => setCount(count + 48)}
           >
@@ -202,6 +205,7 @@ export function StackPicker({
           </span>
           {stack ? (
             <button
+              type="button"
               disabled={busy}
               className="text-accent-600 text-caption-1-medium hover:underline"
               onClick={() => update()}
@@ -249,6 +253,7 @@ export function StackPicker({
                 </span>
                 {actions.map((a) => (
                   <button
+                    type="button"
                     key={a.name}
                     title={
                       a.disabled && selected.length === 1
@@ -280,6 +285,7 @@ export function StackPicker({
           <div className="flex items-center justify-between mb-2 text-body-medium">
             {custom ? "Custom technology" : "Icon library"}
             <button
+              type="button"
               disabled={busy}
               onClick={() => {
                 setCustom(!custom);

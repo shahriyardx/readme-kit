@@ -1,7 +1,12 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { RiAddLine, RiArrowDownSLine } from "@remixicon/react";
 import type { ComponentType, ReactNode } from "react";
+import { createContext, useContext } from "react";
+import type {
+  DisclosureGroupProps as AriaDisclosureGroupProps,
+  DisclosureProps as AriaDisclosureProps,
+} from "react-aria-components";
 import {
   Button as AriaButton,
   Disclosure as AriaDisclosure,
@@ -9,8 +14,6 @@ import {
   DisclosurePanel as AriaDisclosurePanel,
   Heading as AriaHeading,
 } from "react-aria-components";
-import type { DisclosureGroupProps as AriaDisclosureGroupProps, DisclosureProps as AriaDisclosureProps } from "react-aria-components";
-import { RiAddLine, RiArrowDownSLine } from "@remixicon/react";
 import { cx, sortCx } from "@/utils/cx";
 
 /**
@@ -35,7 +38,10 @@ import { cx, sortCx } from "@/utils/cx";
  * all CSS. Reduced motion switches every transition off.
  */
 
-type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
+type IconComponent = ComponentType<{
+  className?: string;
+  "aria-hidden"?: boolean | "true" | "false";
+}>;
 
 export type AccordionVariant = "divided" | "contained" | "separated";
 
@@ -46,15 +52,18 @@ const styles = sortCx({
     divided: "flex flex-col divide-y divide-separator-border",
     // The landing FAQ: cards on a tray, inverted in dark mode so the cards
     // stay a step lighter than the page.
-    contained: "flex flex-col gap-[3px] rounded-[26px] bg-background-secondary-default p-[3px] dark:bg-background-primary-default",
+    contained:
+      "flex flex-col gap-[3px] rounded-[26px] bg-background-secondary-default p-[3px] dark:bg-background-primary-default",
     separated: "flex flex-col gap-2",
   },
   item: {
     divided: "",
-    contained: "rounded-[23px] bg-background-primary-default dark:bg-background-secondary-default",
+    contained:
+      "rounded-[23px] bg-background-primary-default dark:bg-background-secondary-default",
     // Modal's ground rather than the card surface: in dark mode the inputs
     // and switch tracks a settings group holds keep an edge against it.
-    separated: "rounded-2xl border border-border-button-default bg-background-full shadow-xs",
+    separated:
+      "rounded-2xl border border-border-button-default bg-background-full shadow-xs",
   },
   trigger: {
     divided: "rounded-lg py-4",
@@ -73,9 +82,13 @@ interface AccordionContextValue {
   indicator: "chevron" | "plus";
 }
 
-const AccordionContext = createContext<AccordionContextValue>({ variant: "divided", indicator: "chevron" });
+const AccordionContext = createContext<AccordionContextValue>({
+  variant: "divided",
+  indicator: "chevron",
+});
 
-export interface AccordionProps extends Omit<AriaDisclosureGroupProps, "className" | "children"> {
+export interface AccordionProps
+  extends Omit<AriaDisclosureGroupProps, "className" | "children"> {
   variant?: AccordionVariant;
   /** `chevron` flips to point up; `plus` turns into a close. Default `chevron`. */
   indicator?: "chevron" | "plus";
@@ -83,17 +96,27 @@ export interface AccordionProps extends Omit<AriaDisclosureGroupProps, "classNam
   children: ReactNode;
 }
 
-export function Accordion({ variant = "divided", indicator = "chevron", className, children, ...props }: AccordionProps) {
+export function Accordion({
+  variant = "divided",
+  indicator = "chevron",
+  className,
+  children,
+  ...props
+}: AccordionProps) {
   return (
     <AccordionContext.Provider value={{ variant, indicator }}>
-      <AriaDisclosureGroup {...props} className={cx(styles.group[variant], className)}>
+      <AriaDisclosureGroup
+        {...props}
+        className={cx(styles.group[variant], className)}
+      >
         {children}
       </AriaDisclosureGroup>
     </AccordionContext.Provider>
   );
 }
 
-export interface AccordionItemProps extends Omit<AriaDisclosureProps, "className" | "children"> {
+export interface AccordionItemProps
+  extends Omit<AriaDisclosureProps, "className" | "children"> {
   title: ReactNode;
   /** Supporting line under the title, e.g. a summary of the settings inside. */
   description?: ReactNode;
@@ -120,7 +143,11 @@ export function AccordionItem({
   return (
     <AriaDisclosure
       {...props}
-      className={cx("group/item data-[disabled]:opacity-50", styles.item[variant], className)}
+      className={cx(
+        "group/item data-[disabled]:opacity-50",
+        styles.item[variant],
+        className,
+      )}
     >
       <AriaHeading level={headingLevel} className="flex">
         <AriaButton
@@ -134,10 +161,21 @@ export function AccordionItem({
             )
           }
         >
-          {Icon ? <Icon className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden /> : null}
+          {Icon ? (
+            <Icon
+              className="size-5 shrink-0 text-foreground-icon-secondary"
+              aria-hidden
+            />
+          ) : null}
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-headline-medium text-text-primary">{title}</span>
-            {description ? <span className="text-body-regular text-text-secondary">{description}</span> : null}
+            <span className="text-headline-medium text-text-primary">
+              {title}
+            </span>
+            {description ? (
+              <span className="text-body-regular text-text-secondary">
+                {description}
+              </span>
+            ) : null}
           </span>
           <Indicator
             aria-hidden
@@ -145,13 +183,18 @@ export function AccordionItem({
               "size-5 shrink-0 text-foreground-icon-tertiary transition-[rotate,color] duration-300 motion-reduce:transition-none",
               EASE,
               "group-hover/trigger:text-foreground-icon-secondary group-data-[expanded]/item:text-foreground-icon-primary",
-              indicator === "plus" ? "group-data-[expanded]/item:rotate-45" : "group-data-[expanded]/item:rotate-180",
+              indicator === "plus"
+                ? "group-data-[expanded]/item:rotate-45"
+                : "group-data-[expanded]/item:rotate-180",
             )}
           />
         </AriaButton>
       </AriaHeading>
       <AriaDisclosurePanel
-        className={cx("h-(--disclosure-panel-height) overflow-clip transition-[height] duration-300 motion-reduce:transition-none", EASE)}
+        className={cx(
+          "h-(--disclosure-panel-height) overflow-clip transition-[height] duration-300 motion-reduce:transition-none",
+          EASE,
+        )}
       >
         <div
           className={cx(

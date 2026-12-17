@@ -94,7 +94,11 @@ export interface SpinnerProps {
   className?: string;
 }
 
-export function SpinnerGlyph({ size = "md", track = true, className }: Omit<SpinnerProps, "aria-label" | "aria-hidden">) {
+export function SpinnerGlyph({
+  size = "md",
+  track = true,
+  className,
+}: Omit<SpinnerProps, "aria-label" | "aria-hidden">) {
   const { box, line } = SIZES[size];
   return (
     <span
@@ -103,12 +107,39 @@ export function SpinnerGlyph({ size = "md", track = true, className }: Omit<Spin
       style={{ width: box, height: box }}
     >
       {track ? (
-        <span className="absolute inset-0 rounded-full border-current opacity-15" style={{ borderWidth: line }} />
+        <span
+          className="absolute inset-0 rounded-full border-current opacity-15"
+          style={{ borderWidth: line }}
+        />
       ) : null}
       <span className="absolute inset-0 animate-spin [animation-duration:900ms] motion-reduce:[animation-duration:2400ms]">
-        <Arc box={box} line={line} width={line * 4} blur={line * 1.6} opacity={0.32} arc={110} lag={22} />
-        <Arc box={box} line={line} width={line * 2} blur={line * 0.6} opacity={0.6} arc={200} lag={9} />
-        <Arc box={box} line={line} width={line} blur={0} opacity={1} arc={290} lag={0} />
+        <Arc
+          box={box}
+          line={line}
+          width={line * 4}
+          blur={line * 1.6}
+          opacity={0.32}
+          arc={110}
+          lag={22}
+        />
+        <Arc
+          box={box}
+          line={line}
+          width={line * 2}
+          blur={line * 0.6}
+          opacity={0.6}
+          arc={200}
+          lag={9}
+        />
+        <Arc
+          box={box}
+          line={line}
+          width={line}
+          blur={0}
+          opacity={1}
+          arc={290}
+          lag={0}
+        />
         {/* The crisp line's rounded head, at the arc's leading end. */}
         <span
           className="absolute left-1/2 top-0 rounded-full bg-current"
@@ -119,10 +150,21 @@ export function SpinnerGlyph({ size = "md", track = true, className }: Omit<Spin
   );
 }
 
-export function Spinner({ size = "md", track = true, "aria-label": ariaLabel = "Loading", "aria-hidden": ariaHidden, className }: SpinnerProps) {
-  if (ariaHidden) return <SpinnerGlyph size={size} track={track} className={className} />;
+export function Spinner({
+  size = "md",
+  track = true,
+  "aria-label": ariaLabel = "Loading",
+  "aria-hidden": ariaHidden,
+  className,
+}: SpinnerProps) {
+  if (ariaHidden)
+    return <SpinnerGlyph size={size} track={track} className={className} />;
   return (
-    <AriaProgressBar isIndeterminate aria-label={ariaLabel} className="inline-flex shrink-0">
+    <AriaProgressBar
+      isIndeterminate
+      aria-label={ariaLabel}
+      className="inline-flex shrink-0"
+    >
       <SpinnerGlyph size={size} track={track} className={className} />
     </AriaProgressBar>
   );

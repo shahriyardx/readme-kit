@@ -1,6 +1,6 @@
-import type { NextConfig } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { NextConfig } from "next";
 
 // Embed the same open font in live SVGs, the canvas rasterizer and downloads.
 const font = readFileSync(

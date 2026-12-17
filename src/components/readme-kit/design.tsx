@@ -1,44 +1,45 @@
-import { layoutNames, layoutsFor } from "@/lib/layouts";
-import { StackPicker } from "./stack-picker";
-import { withStack } from "@/lib/stack-client";
-import { memo, useRef, useState, useEffect, type ReactNode } from "react";
-import {
-  badge,
-  cornerRadius,
-  defaultTheme,
-  maxRadius,
-  sizes,
-  cards,
-  themes,
-  palettes,
-  editable,
-  slugs,
-  isAccount,
-  banner,
-  displayTitle,
-  type Size,
-  type Source,
-  type Options,
-} from "@/lib/model";
-import { draw } from "@/lib/draw";
-import { imageURL } from "@/lib/download";
+import { RiCheckLine, RiResetLeftLine } from "@remixicon/react";
+import { memo, type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/base/buttons/button";
 import { ColorWell } from "@/components/base/color-picker/color-picker";
 import { Input } from "@/components/base/input/input";
 import {
+  Modal,
+  ModalBody,
+  ModalHeader,
+  type ModalSize,
+} from "@/components/base/modal/modal";
+import {
   SegmentedControl,
   SegmentedControlItem,
 } from "@/components/base/segmented-control/segmented-control";
+import { Select, SelectItem } from "@/components/base/select/select";
 import { Slider } from "@/components/base/slider/slider";
 import { Switch } from "@/components/base/switch/switch";
-import { Select, SelectItem } from "@/components/base/select/select";
+import { imageURL } from "@/lib/download";
+import { draw } from "@/lib/draw";
+import { layoutNames, layoutsFor } from "@/lib/layouts";
 import {
-  Modal,
-  ModalHeader,
-  ModalBody,
-  type ModalSize,
-} from "@/components/base/modal/modal";
-import { RiResetLeftLine, RiCheckLine } from "@remixicon/react";
+  badge,
+  banner,
+  cards,
+  cornerRadius,
+  defaultTheme,
+  displayTitle,
+  editable,
+  isAccount,
+  maxRadius,
+  type Options,
+  palettes,
+  type Size,
+  type Source,
+  sizes,
+  slugs,
+  themes,
+} from "@/lib/model";
+import { withStack } from "@/lib/stack-client";
+import { StackPicker } from "./stack-picker";
+
 // Keep locked artwork at preview resolution and out of export links.
 const Thumbnail = memo(function Thumbnail({
   repo,
@@ -275,6 +276,7 @@ function StackControls({
         <div className="grid grid-cols-5 gap-1.5">
           {backgrounds.map(({ id, label, color }) => (
             <button
+              type="button"
               className="themeChoice py-2"
               key={label}
               aria-pressed={o.iconBg === id}
@@ -514,6 +516,7 @@ export function Controls({
             <div className="grid grid-cols-3 gap-2">
               {themes.map((name, j) => (
                 <button
+                  type="button"
                   key={name}
                   aria-pressed={o.theme === j}
                   aria-label={name}
@@ -552,6 +555,7 @@ export function Controls({
             <div className="flex items-center justify-between">
               {colors.map((c) => (
                 <button
+                  type="button"
                   key={c}
                   className="size-6 rounded-full border border-black/10 aria-pressed:ring-2 aria-pressed:ring-accent-500 aria-pressed:ring-offset-2 aria-pressed:ring-offset-background-full"
                   style={{ background: c }}

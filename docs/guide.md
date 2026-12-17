@@ -75,15 +75,15 @@ SVG URLs preserve custom text, accents and sizes. Readers see cached GitHub data
 
 Open **Layout** in the gallery or the README builder. Its thumbnails show your actual data. **Style** controls the palette, accent and corners. The 116 card types offer 634 card and layout combinations before choosing a theme or size.
 
-| Card | Layouts | Example |
-| --- | ---: | --- |
-| Star history | 10 | `/image/shahriyardx/easy-pil/stars.svg?layout=matrix&header=off` |
-| Stars earned | 8 | `/user/shadcn/stars.svg?layout=counter` |
-| Repository stats | 6 | `/image/shahriyardx/easy-pil/stats.svg?layout=ledger` |
-| Contribution calendar | 5 | `/user/shadcn/calendar.svg?layout=diamonds` |
-| Repository card | 4 | `/image/shahriyardx/easy-pil/repository.svg?layout=editorial` |
-| Profile card | 4 | `/user/shadcn/profile.svg?layout=editorial` |
-| Inline badges | 5 | `/user/shadcn/followers-badge.svg?layout=dot` |
+| Card                  | Layouts | Example                                                          |
+| --------------------- | ------: | ---------------------------------------------------------------- |
+| Star history          |      10 | `/image/shahriyardx/easy-pil/stars.svg?layout=matrix&header=off` |
+| Stars earned          |       8 | `/user/shadcn/stars.svg?layout=counter`                          |
+| Repository stats      |       6 | `/image/shahriyardx/easy-pil/stats.svg?layout=ledger`            |
+| Contribution calendar |       5 | `/user/shadcn/calendar.svg?layout=diamonds`                      |
+| Repository card       |       4 | `/image/shahriyardx/easy-pil/repository.svg?layout=editorial`    |
+| Profile card          |       4 | `/user/shadcn/profile.svg?layout=editorial`                      |
+| Inline badges         |       5 | `/user/shadcn/followers-badge.svg?layout=dot`                    |
 
 **Editorial** pairs the Fraunces serif typeface with the Espresso palette. The repository version shows stars, forks, available release details, language, license and a weekly commit chart. When weekly stats are missing, it falls back to star history or project details. The profile version shows followers, public repos and contributions. The data comes from GitHub.
 
@@ -91,13 +91,13 @@ Turn off the name and avatar in **Layout** or add `header=off` to a full-size ca
 
 ### Aspect ratios
 
-| Format | Output | Query |
-| --- | --- | --- |
-| Landscape | 1200 × 640 | Default |
-| Full-width README | 1800 × 600 | `?size=wide` |
-| Two columns | 1200 × 900 each | `?size=pair` |
-| Square | 1200 × 1200 | `?size=square` |
-| Social preview | 1280 × 640 | `?size=social` |
+| Format            | Output          | Query          |
+| ----------------- | --------------- | -------------- |
+| Landscape         | 1200 × 640      | Default        |
+| Full-width README | 1800 × 600      | `?size=wide`   |
+| Two columns       | 1200 × 900 each | `?size=pair`   |
+| Square            | 1200 × 1200     | `?size=square` |
+| Social preview    | 1280 × 640      | `?size=social` |
 
 For a side-by-side README, choose **Two columns**, select a second graphic under **Pair with**, then click **Copy pair**. The one-line HTML sets each image to 49% width. Pair downloads contain both files. Badges have a separate compact layout.
 
@@ -107,12 +107,12 @@ The gallery always shows landscape thumbnails. The live preview, embed and downl
 
 Use `/user/{login}/{name}.svg` without a repository. For example, `/user/shadcn/calendar.svg?theme=aurora&size=square` displays the account’s contribution calendar.
 
-| Category | Template names |
-| --- | --- |
-| Profile | `profile`, `banner`, `network`, `age`, `pass`, `signature`, `terminal`, `qr`, `focus` |
-| Projects | `stars`, `languages`, `projects`, `stats`, `recent`, `tools`, `spotlight`, `forks`, `library`, `impact`, `podium` |
+| Category | Template names                                                                                                                                                                                                   |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Profile  | `profile`, `banner`, `network`, `age`, `pass`, `signature`, `terminal`, `qr`, `focus`                                                                                                                            |
+| Projects | `stars`, `languages`, `projects`, `stats`, `recent`, `tools`, `spotlight`, `forks`, `library`, `impact`, `podium`                                                                                                |
 | Activity | `calendar`, `streak`, `city`, `weekdays`, `months`, `recap`, `pulse`, `rhythm`, `consistency`, `busiest`, `split`, `skyline`, `garden`, `30days`, `active-days`, `best-week`, `cumulative`, `pace`, `month-grid` |
-| Badges | `followers-badge`, `following-badge`, `repos-badge`, `gists-badge`, `stars-badge`, `contributions-badge`, `joined-badge` |
+| Badges   | `followers-badge`, `following-badge`, `repos-badge`, `gists-badge`, `stars-badge`, `contributions-badge`, `joined-badge`                                                                                         |
 
 Profile activity uses daily counts from the public GitHub contribution calendar. The current streak ends on the last visible day. The profile card lists all public repositories. **Stars earned** sums current stars on public repositories the user owns, excluding forks. Languages count those repositories by primary language.
 
@@ -130,16 +130,16 @@ Project totals require complete pagination. The server reads up to 20 pages of 1
 
 Use `/image/{owner}/{repo}/{name}.svg`. The table lists names for each category. The gallery omits templates that depend on unavailable data.
 
-| Category | Template names |
-| --- | --- |
-| Stars | `stars`, `milestone`, `weekly-stars`, `milestones`, `goal`, `momentum`, `peak` |
-| Repository | `repository`, `languages`, `stats`, `stack`, `age`, `topics`, `branch`, `license`, `spectrum` |
-| Activity | `contributions`, `city`, `calendar`, `commits`, `skyline`, `days`, `streak`, `snake`, `code`, `history`, `pulse`, `rhythm`, `consistency`, `busiest`, `balance` |
-| README | `banner`, `typing`, `terminal`, `divider`, `markdown`, `footer` |
-| Community | `profile`, `contributors`, `pulls`, `thanks`, `team`, `community`, `reach` |
-| Sharing | `social`, `recap`, `quote`, `launch`, `ticket`, `snippet` |
-| Releases | `release`, `changelog`, `version`, `cadence` |
-| Badges | `stars-badge`, `forks-badge`, `watchers-badge`, `issues-badge`, `pulls-badge`, `language-badge`, `license-badge`, `contributors-badge`, `version-badge`, `commits-badge`, `branch-badge`, `tags-badge`, `last-badge`, `used-badge`, `custom-badge` |
+| Category   | Template names                                                                                                                                                                                                                                     |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stars      | `stars`, `milestone`, `weekly-stars`, `milestones`, `goal`, `momentum`, `peak`                                                                                                                                                                     |
+| Repository | `repository`, `languages`, `stats`, `stack`, `age`, `topics`, `branch`, `license`, `spectrum`                                                                                                                                                      |
+| Activity   | `contributions`, `city`, `calendar`, `commits`, `skyline`, `days`, `streak`, `snake`, `code`, `history`, `pulse`, `rhythm`, `consistency`, `busiest`, `balance`                                                                                    |
+| README     | `banner`, `typing`, `terminal`, `divider`, `markdown`, `footer`                                                                                                                                                                                    |
+| Community  | `profile`, `contributors`, `pulls`, `thanks`, `team`, `community`, `reach`                                                                                                                                                                         |
+| Sharing    | `social`, `recap`, `quote`, `launch`, `ticket`, `snippet`                                                                                                                                                                                          |
+| Releases   | `release`, `changelog`, `version`, `cadence`                                                                                                                                                                                                       |
+| Badges     | `stars-badge`, `forks-badge`, `watchers-badge`, `issues-badge`, `pulls-badge`, `language-badge`, `license-badge`, `contributors-badge`, `version-badge`, `commits-badge`, `branch-badge`, `tags-badge`, `last-badge`, `used-badge`, `custom-badge` |
 
 For example, `?theme=blueprint&accent=c1f974&size=square` changes the theme, accent and shape. Use `labels=off` for a minimalist star chart. Templates with editable text support `title` and, where applicable, `subtitle`. Text in a shared URL is public.
 

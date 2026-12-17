@@ -2,24 +2,24 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
 import { GET } from "../src/app/icons/[file]/route";
-import { logoSVG, technologyMark } from "../src/lib/profile-icon-svg";
-import { detectNetwork, iconPath, networkKeys } from "../src/lib/profile-icons";
+import { draw } from "../src/lib/draw";
 import {
-  sectionMarkdown,
-  validProfileSection,
-  type ProfileSection,
-} from "../src/lib/readme-sections";
-import { parseDraft } from "../src/lib/readme";
-import {
+  type Account,
   defaults,
   fromQuery,
   imagePath,
-  slugs,
-  sizes,
   type Size,
-  type Account,
+  sizes,
+  slugs,
 } from "../src/lib/model";
-import { draw } from "../src/lib/draw";
+import { logoSVG, technologyMark } from "../src/lib/profile-icon-svg";
+import { detectNetwork, iconPath, networkKeys } from "../src/lib/profile-icons";
+import { parseDraft } from "../src/lib/readme";
+import {
+  type ProfileSection,
+  sectionMarkdown,
+  validProfileSection,
+} from "../src/lib/readme-sections";
 
 const names = [
   "JavaScript",
@@ -216,7 +216,9 @@ test("None removes both the tile and cached white badges across all card sizes",
 });
 
 test("custom stacks work without GitHub languages and preserve order, shape and color mode", async () => {
-  const { technology, technologies } = await import("../src/lib/profile-icon-svg");
+  const { technology, technologies } = await import(
+    "../src/lib/profile-icon-svg"
+  );
   const { available, resetOptions } = await import("../src/lib/model");
   const { renderReadme } = await import("../src/lib/readme");
   const { validStack, parseStack } = await import("../src/lib/stack");

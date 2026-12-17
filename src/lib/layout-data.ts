@@ -1,6 +1,6 @@
 import { isAccount, type Source } from "./model";
-import { activityStats } from "./user-art";
 import { strongestWeek } from "./profile-cards";
+import { activityStats } from "./user-art";
 
 const sum = (values: number[]) => values.reduce((n, v) => n + v, 0);
 const fmt = (n: number | string | undefined) =>

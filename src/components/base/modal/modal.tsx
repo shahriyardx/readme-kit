@@ -1,5 +1,7 @@
 "use client";
 
+import { RiErrorWarningLine } from "@remixicon/react";
+import type { ComponentType, ReactElement, ReactNode } from "react";
 import {
   Children,
   createContext,
@@ -9,7 +11,11 @@ import {
   useLayoutEffect,
   useState,
 } from "react";
-import type { ComponentType, ReactElement, ReactNode } from "react";
+import type {
+  DialogRenderProps,
+  DialogTriggerProps,
+  ModalOverlayProps,
+} from "react-aria-components";
 import {
   Dialog as AriaDialog,
   DialogTrigger as AriaDialogTrigger,
@@ -19,13 +25,14 @@ import {
   OverlayTriggerStateContext,
   Pressable,
 } from "react-aria-components";
-import type { DialogRenderProps, DialogTriggerProps, ModalOverlayProps } from "react-aria-components";
-import { RiErrorWarningLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { CloseButton } from "@/components/base/buttons/close-button";
 import { SpinnerGlyph } from "@/components/base/spinner/spinner";
 import { useDirection } from "@/components/foundations/direction/direction";
-import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";
+import {
+  ScrollFade,
+  useScrollFade,
+} from "@/components/foundations/scroll-fade/scroll-fade";
 import { cx, sortCx } from "@/utils/cx";
 
 /**
@@ -61,12 +68,16 @@ import { cx, sortCx } from "@/utils/cx";
  * blur.
  */
 
-type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
+type IconComponent = ComponentType<{
+  className?: string;
+  "aria-hidden"?: boolean | "true" | "false";
+}>;
 
 export type ModalSize = "sm" | "md" | "lg" | "xl" | "studio";
 
 const styles = sortCx({
-  overlay: "group/modal fixed inset-x-0 top-0 z-100 flex h-(--visual-viewport-height) items-center justify-center p-4 sm:p-6",
+  overlay:
+    "group/modal fixed inset-x-0 top-0 z-100 flex h-(--visual-viewport-height) items-center justify-center p-4 sm:p-6",
   backdrop: [
     "absolute inset-0 bg-black/70",
     "transition-opacity duration-300 ease-out",
@@ -99,7 +110,8 @@ const styles = sortCx({
   },
   icon: {
     default: "bg-background-tertiary-default text-foreground-icon-secondary",
-    danger: "bg-notification-error-background text-notification-error-foreground",
+    danger:
+      "bg-notification-error-background text-notification-error-foreground",
   },
 });
 
@@ -120,7 +132,8 @@ export function useModalClose() {
 
 /* ------------------------------------------------------------------ trigger */
 
-export interface ModalTriggerProps extends Omit<DialogTriggerProps, "children"> {
+export interface ModalTriggerProps
+  extends Omit<DialogTriggerProps, "children"> {
   /**
    * The trigger, then the Modal (or AlertDialog). The trigger can be any
    * BoardUI button: anything that forwards its ref and spreads its props.
@@ -134,7 +147,13 @@ export function ModalTrigger({ children, ...props }: ModalTriggerProps) {
   const [trigger, ...rest] = Children.toArray(children);
   return (
     <AriaDialogTrigger {...props}>
-      {isValidElement(trigger) ? <Pressable>{trigger as ReactElement<Record<string, unknown>, string>}</Pressable> : trigger}
+      {isValidElement(trigger) ? (
+        <Pressable>
+          {trigger as ReactElement<Record<string, unknown>, string>}
+        </Pressable>
+      ) : (
+        trigger
+      )}
       {rest}
     </AriaDialogTrigger>
   );
@@ -142,7 +161,8 @@ export function ModalTrigger({ children, ...props }: ModalTriggerProps) {
 
 /* -------------------------------------------------------------------- modal */
 
-export interface ModalProps extends Omit<ModalOverlayProps, "children" | "className" | "style"> {
+export interface ModalProps
+  extends Omit<ModalOverlayProps, "children" | "className" | "style"> {
   /** Panel width: 400, 480 (default), 640, or 800px. */
   size?: ModalSize;
   /** `alertdialog` for confirmations that interrupt the user; see AlertDialog. */
@@ -169,7 +189,12 @@ export function Modal({
   const direction = useDirection();
 
   return (
-    <AriaModalOverlay {...props} dir={direction} isDismissable={isDismissable} className={cx(styles.overlay, overlayClassName)}>
+    <AriaModalOverlay
+      {...props}
+      dir={direction}
+      isDismissable={isDismissable}
+      className={cx(styles.overlay, overlayClassName)}
+    >
       <div aria-hidden className={styles.backdrop} />
       <AriaModal className={cx(styles.modal, styles.size[size])}>
         <ModalDialog role={role} aria-label={ariaLabel} className={className}>
@@ -193,7 +218,12 @@ export interface ModalDialogProps {
  * ModalHeader title names it and the description is wired to
  * aria-describedby. Render it inside a React Aria Modal.
  */
-export function ModalDialog({ role, "aria-label": ariaLabel, className, children }: ModalDialogProps) {
+export function ModalDialog({
+  role,
+  "aria-label": ariaLabel,
+  className,
+  children,
+}: ModalDialogProps) {
   const descriptionId = useId();
   const [described, setDescribed] = useState(false);
 
@@ -256,25 +286,41 @@ export function ModalHeader({
     <div className={cx("flex shrink-0 items-start gap-3 px-4", className)}>
       <div className="flex min-w-0 flex-1 flex-col">
         {Icon ? (
-          <span className={cx("mb-3 flex size-10 shrink-0 items-center justify-center rounded-full", styles.icon[tone])}>
+          <span
+            className={cx(
+              "mb-3 flex size-10 shrink-0 items-center justify-center rounded-full",
+              styles.icon[tone],
+            )}
+          >
             <Icon className="size-5" aria-hidden />
           </span>
         ) : null}
         {/* A label, not a headline: Body 1/Medium in a 28px row (py-1), so
             what the panel holds leads. The row is also what the 24px close
             button centres on, and its bottom 4px spaces the description. */}
-        <AriaHeading slot="title" className="py-1 text-body-medium text-text-primary">
+        <AriaHeading
+          slot="title"
+          className="py-1 text-body-medium text-text-primary"
+        >
           {title}
         </AriaHeading>
         {hasDescription ? (
-          <p id={context?.descriptionId} className="text-body-regular text-text-secondary">
+          <p
+            id={context?.descriptionId}
+            className="text-body-regular text-text-secondary"
+          >
             {description}
           </p>
         ) : null}
         {children}
       </div>
       {showCloseButton ? (
-        <CloseButton size="sm" aria-label={closeLabel} onClick={close} className="mt-0.5 -me-1 shrink-0" />
+        <CloseButton
+          size="sm"
+          aria-label={closeLabel}
+          onClick={close}
+          className="mt-0.5 -me-1 shrink-0"
+        />
       ) : null}
     </div>
   );
@@ -311,12 +357,21 @@ export function ModalBody({ className, children }: ModalBodyProps) {
       >
         {children}
       </div>
-      <ScrollFade progress={fade.progress} surfaceClassName="from-background-full" />
+      <ScrollFade
+        progress={fade.progress}
+        surfaceClassName="from-background-full"
+      />
     </div>
   );
 }
 
-export function ModalFooter({ className, children }: { className?: string; children: ReactNode }) {
+export function ModalFooter({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
   return (
     <div
       className={cx(
@@ -335,7 +390,10 @@ export function ModalFooter({ className, children }: { className?: string; child
 /* ------------------------------------------------------------- alert dialog */
 
 export interface AlertDialogProps
-  extends Omit<ModalProps, "children" | "role" | "aria-label" | "isDismissable"> {
+  extends Omit<
+    ModalProps,
+    "children" | "role" | "aria-label" | "isDismissable"
+  > {
   title: ReactNode;
   description?: ReactNode;
   /** `danger` (default) pairs a tinted warning icon with a danger confirm button. */
@@ -386,7 +444,13 @@ export function AlertDialog({
   const [pending, setPending] = useState(false);
 
   return (
-    <Modal {...props} size={size} role="alertdialog" isDismissable={isDismissable && !pending} isKeyboardDismissDisabled={pending}>
+    <Modal
+      {...props}
+      size={size}
+      role="alertdialog"
+      isDismissable={isDismissable && !pending}
+      isKeyboardDismissDisabled={pending}
+    >
       {({ close }) => {
         const confirm = async () => {
           if (pending) return;

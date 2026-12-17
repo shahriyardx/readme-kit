@@ -1,7 +1,7 @@
-import { allowedImage } from "@/lib/links";
-import { repository } from "@/lib/github";
-import { fromQuery, slugs, userCard } from "@/lib/model";
 import { draw } from "@/lib/draw";
+import { repository } from "@/lib/github";
+import { allowedImage } from "@/lib/links";
+import { fromQuery, slugs, userCard } from "@/lib/model";
 export async function GET(
   req: Request,
   ctx: { params: Promise<{ owner: string; repo: string; file: string }> },

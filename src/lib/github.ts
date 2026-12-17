@@ -1,9 +1,9 @@
-import {Missing,github,api,json,read} from "./github-request";
-import { readSnapshot, writeSnapshot } from "./cache";
 import { avatar } from "./avatar";
-import { parseRepo, type Repository, type Details } from "./model";
-import { starHistory } from "./history";
+import { readSnapshot, writeSnapshot } from "./cache";
 import example from "./example.json";
+import { api, github, json, Missing, read } from "./github-request";
+import { starHistory } from "./history";
+import { type Details, parseRepo, type Repository } from "./model";
 
 type Basics = { avatarUrl?: string } & Pick<
   Repository,

@@ -1,5 +1,5 @@
-import type { Technology } from "./stack";
 import { isAccount, type Source } from "./model";
+import type { Technology } from "./stack";
 
 const cache = new Map<string, Promise<Technology>>();
 export function getTechnology(item: string) {

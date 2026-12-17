@@ -83,7 +83,7 @@ small {
 .galleryActions {
   @apply border-l border-separator-border pl-3;
 }
-@container (max-width:960px) {
+@container (max-width: 960px) {
   .galleryActions .downloadAll {
     width: 36px;
     padding: 0;
@@ -102,7 +102,7 @@ small {
     padding-left: 8px;
   }
 }
-@container (max-width:805px) {
+@container (max-width: 805px) {
   .galleryTools {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -131,7 +131,7 @@ small {
     grid-row: 2;
   }
 }
-@container (max-width:620px) {
+@container (max-width: 620px) {
   .sourceTabs {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -141,7 +141,7 @@ small {
     justify-content: center;
   }
 }
-@container (max-width:425px) {
+@container (max-width: 425px) {
   .galleryTools {
     gap: 9px;
   }
@@ -155,7 +155,7 @@ small {
     display: none;
   }
 }
-@container (max-width:355px) {
+@container (max-width: 355px) {
   .galleryTools > button svg:last-child {
     display: none;
   }
@@ -179,7 +179,7 @@ small {
 }
 .thumb {
   @apply grid place-items-center rounded-2lg overflow-hidden bg-background-secondary-default;
-  aspect-ratio: 600/320;
+  aspect-ratio: 600 / 320;
 }
 .thumb:has(> .art) {
   background: transparent;

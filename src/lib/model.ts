@@ -1,10 +1,11 @@
-import { validLayout, type Layout } from "./layouts";
+import { type Layout, validLayout } from "./layouts";
 import {
-  parseStack,
-  validStack,
   type LogoMode,
+  parseStack,
   type Technology,
+  validStack,
 } from "./stack";
+
 const repoCatalog = [
   ["stars", "Star history", "Stars", 0],
   ["repository", "Repository card", "Repository", 1],

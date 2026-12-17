@@ -1,7 +1,7 @@
-import { type Account, type Options, slugs, cards } from "./model";
 import type { Painter } from "./extra";
-import { profileCard } from "./profile-cards";
 import { city } from "./images";
+import { type Account, cards, type Options, slugs } from "./model";
+import { profileCard } from "./profile-cards";
 import { fitLines, textWidth } from "./typography";
 
 const format = (n: number | string) => n.toLocaleString("en-US");

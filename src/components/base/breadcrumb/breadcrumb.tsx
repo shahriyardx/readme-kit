@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Children, Fragment, isValidElement } from "react";
 import type { ComponentType, ReactNode, Ref } from "react";
+import { Children, Fragment, isValidElement } from "react";
 import { ChevronRightSmall } from "@/components/foundations/icons/chevrons";
 import { cx } from "@/utils/cx";
 
@@ -52,7 +52,10 @@ export function Breadcrumb({
         {items.map((item, index) => (
           <Fragment key={item.key ?? index}>
             {index > 0 && (
-              <ChevronRightSmall className="size-3 shrink-0 text-text-tertiary" aria-hidden />
+              <ChevronRightSmall
+                className="size-3 shrink-0 text-text-tertiary"
+                aria-hidden
+              />
             )}
             {item}
           </Fragment>
@@ -117,7 +120,11 @@ export function BreadcrumbItem({
           {content}
         </Link>
       ) : (
-        <button type="button" onClick={onClick} className={cx("cursor-pointer", interactiveClass)}>
+        <button
+          type="button"
+          onClick={onClick}
+          className={cx("cursor-pointer", interactiveClass)}
+        >
           {content}
         </button>
       )}

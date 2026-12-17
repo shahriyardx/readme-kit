@@ -1,8 +1,8 @@
-import { technology } from "./profile-icon-svg";
-import { api, github, json, read, Missing } from "./github-request";
-import { readSnapshot, writeSnapshot } from "./cache";
 import { avatar } from "./avatar";
-import { parseUser, type Account } from "./model";
+import { readSnapshot, writeSnapshot } from "./cache";
+import { api, github, json, Missing, read } from "./github-request";
+import { type Account, parseUser } from "./model";
+import { technology } from "./profile-icon-svg";
 
 // Read the exact counts shown on the public calendar, never infer counts
 // from the five GitHub heatmap colors.

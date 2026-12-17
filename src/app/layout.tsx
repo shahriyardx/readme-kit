@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./style.css";
+
 const title = "ReadmeKit — GitHub cards and README builder";
 const description =
   "Build GitHub READMEs with live star charts, profile cards, badges and contribution graphs. Choose a template, arrange sections and copy the Markdown.";

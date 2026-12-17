@@ -1,9 +1,10 @@
 "use client";
 
 // BoardUI's dashboard sidebar, scoped to ReadmeKit navigation and account actions.
-import type { ReactNode, ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 import { cx } from "@/utils/cx";
+
 type IconComponent = ComponentType<{ className?: string }>;
 /**
  * Collapsible text/badge slot: blurs + fades + shrinks away when the rail

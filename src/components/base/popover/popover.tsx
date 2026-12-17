@@ -1,7 +1,18 @@
 "use client";
 
-import { Children, createContext, isValidElement, useContext, useRef, useState } from "react";
 import type { ReactElement, ReactNode, RefObject } from "react";
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useRef,
+  useState,
+} from "react";
+import type {
+  PopoverProps as AriaPopoverProps,
+  DialogRenderProps,
+} from "react-aria-components";
 import {
   Dialog as AriaDialog,
   DialogTrigger as AriaDialogTrigger,
@@ -10,11 +21,13 @@ import {
   Popover as AriaPopover,
   Pressable,
 } from "react-aria-components";
-import type { DialogRenderProps, PopoverProps as AriaPopoverProps } from "react-aria-components";
 import { TOOLTIP_CARETS } from "@/components/base/tooltip/tooltip";
 import { useDirection } from "@/components/foundations/direction/direction";
 import { cx } from "@/utils/cx";
-import { useDismissOnOutsidePress, useTriggerToggle } from "@/utils/use-dismiss-on-outside-press";
+import {
+  useDismissOnOutsidePress,
+  useTriggerToggle,
+} from "@/utils/use-dismiss-on-outside-press";
 
 /**
  * Popover — free-form content anchored to a trigger: a share link, a short
@@ -59,7 +72,12 @@ export interface PopoverTriggerProps {
   children: ReactNode;
 }
 
-export function PopoverTrigger({ isOpen: controlledOpen, defaultOpen = false, onOpenChange, children }: PopoverTriggerProps) {
+export function PopoverTrigger({
+  isOpen: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+}: PopoverTriggerProps) {
   const triggerRef = useRef<HTMLElement>(null);
   const popoverRef = useRef<HTMLElement>(null);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
@@ -69,16 +87,24 @@ export function PopoverTrigger({ isOpen: controlledOpen, defaultOpen = false, on
     onOpenChange?.(next);
   };
 
-  useDismissOnOutsidePress(isOpen, () => setOpen(false), [triggerRef, popoverRef]);
+  useDismissOnOutsidePress(isOpen, () => setOpen(false), [
+    triggerRef,
+    popoverRef,
+  ]);
   // Pressing the trigger while open closes the popover instead of reopening it.
   const allowOpenChange = useTriggerToggle(isOpen, triggerRef);
 
   const [trigger, ...rest] = Children.toArray(children);
   return (
     <PopoverContext.Provider value={{ popoverRef }}>
-      <AriaDialogTrigger isOpen={isOpen} onOpenChange={(next) => allowOpenChange(next) && setOpen(next)}>
+      <AriaDialogTrigger
+        isOpen={isOpen}
+        onOpenChange={(next) => allowOpenChange(next) && setOpen(next)}
+      >
         {isValidElement(trigger) ? (
-          <Pressable ref={triggerRef}>{trigger as ReactElement<Record<string, unknown>, string>}</Pressable>
+          <Pressable ref={triggerRef}>
+            {trigger as ReactElement<Record<string, unknown>, string>}
+          </Pressable>
         ) : (
           trigger
         )}
@@ -89,7 +115,17 @@ export function PopoverTrigger({ isOpen: controlledOpen, defaultOpen = false, on
 }
 
 export interface PopoverProps
-  extends Pick<AriaPopoverProps, "placement" | "offset" | "crossOffset" | "shouldFlip" | "containerPadding" | "triggerRef" | "isOpen" | "onOpenChange"> {
+  extends Pick<
+    AriaPopoverProps,
+    | "placement"
+    | "offset"
+    | "crossOffset"
+    | "shouldFlip"
+    | "containerPadding"
+    | "triggerRef"
+    | "isOpen"
+    | "onOpenChange"
+  > {
   /** Draw a caret pointing at the trigger. */
   showArrow?: boolean;
   /** Accessible name when the content has no PopoverHeader title. */
@@ -137,14 +173,19 @@ export function Popover({
       {showArrow ? (
         <AriaOverlayArrow>
           {({ placement: side }) => {
-            const caret = TOOLTIP_CARETS[side as keyof typeof TOOLTIP_CARETS] ?? TOOLTIP_CARETS.top;
+            const caret =
+              TOOLTIP_CARETS[side as keyof typeof TOOLTIP_CARETS] ??
+              TOOLTIP_CARETS.top;
             return (
               <svg
+                aria-hidden="true"
                 width={caret.width}
                 height={caret.height}
                 viewBox={`0 0 ${caret.width} ${caret.height}`}
                 className="block overflow-visible fill-background-primary-default stroke-border-button-default"
-                style={{ filter: `drop-shadow(${caret.shadow} rgb(0 0 0 / 0.05))` }}
+                style={{
+                  filter: `drop-shadow(${caret.shadow} rgb(0 0 0 / 0.05))`,
+                }}
               >
                 <path d={caret.path} />
               </svg>
@@ -152,7 +193,13 @@ export function Popover({
           }}
         </AriaOverlayArrow>
       ) : null}
-      <AriaDialog aria-label={ariaLabel} className={cx("flex flex-col gap-3 p-2.5 outline-none", dialogClassName)}>
+      <AriaDialog
+        aria-label={ariaLabel}
+        className={cx(
+          "flex flex-col gap-3 p-2.5 outline-none",
+          dialogClassName,
+        )}
+      >
         {children}
       </AriaDialog>
     </AriaPopover>
@@ -166,18 +213,34 @@ export interface PopoverHeaderProps {
 }
 
 /** Title and supporting copy; the title names the popover's dialog. */
-export function PopoverHeader({ title, description, className }: PopoverHeaderProps) {
+export function PopoverHeader({
+  title,
+  description,
+  className,
+}: PopoverHeaderProps) {
   return (
     <div className={cx("flex flex-col gap-0.5", className)}>
       <AriaHeading slot="title" className="text-body-medium text-text-primary">
         {title}
       </AriaHeading>
-      {description ? <p className="text-body-2-regular text-text-secondary">{description}</p> : null}
+      {description ? (
+        <p className="text-body-2-regular text-text-secondary">{description}</p>
+      ) : null}
     </div>
   );
 }
 
 /** A trailing row of actions. */
-export function PopoverFooter({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx("flex items-center justify-end gap-2", className)}>{children}</div>;
+export function PopoverFooter({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={cx("flex items-center justify-end gap-2", className)}>
+      {children}
+    </div>
+  );
 }

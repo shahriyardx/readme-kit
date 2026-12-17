@@ -1,5 +1,5 @@
 import { logoSVG } from "@/lib/profile-icon-svg";
-import { networks, type Network } from "@/lib/profile-icons";
+import { type Network, networks } from "@/lib/profile-icons";
 
 export async function GET(
   req: Request,

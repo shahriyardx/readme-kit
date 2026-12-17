@@ -1,13 +1,13 @@
+import type { Painter } from "./extra";
+import { chartData, comparisonData, metricData } from "./layout-data";
 import {
-  type Source,
+  cards,
+  isAccount,
   type Options,
   type Size,
-  cards,
+  type Source,
   slugs,
-  isAccount,
 } from "./model";
-import type { Painter } from "./extra";
-import { chartData, metricData, comparisonData } from "./layout-data";
 import { fitLines, textWidth } from "./typography";
 
 type Avatar = (x: number, y: number, diameter: number) => string;

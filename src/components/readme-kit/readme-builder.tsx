@@ -1,92 +1,92 @@
 "use client";
 
-import { layoutNames } from "@/lib/layouts";
-import { Maximize2, Minimize2 } from "lucide-react";
-import { useState, useEffect, useRef, type ReactNode } from "react";
 import {
-  DndContext,
-  PointerSensor,
-  KeyboardSensor,
   closestCenter,
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
 import {
-  SortableContext,
   arrayMove,
-  useSortable,
+  SortableContext,
   sortableKeyboardCoordinates,
+  useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import {
   RiAddLine,
-  RiLockLine,
+  RiArrowDownLine,
   RiArrowGoBackLine,
-  RiFileDownloadLine,
+  RiArrowUpLine,
+  RiCheckLine,
+  RiDeleteBinLine,
   RiDragMove2Line,
   RiFileCopyLine,
-  RiDeleteBinLine,
-  RiCheckLine,
-  RiLayoutGridLine,
-  RiImageLine,
-  RiSeparator,
-  RiText,
-  RiPencilLine,
-  RiArrowDownLine,
-  RiArrowUpLine,
+  RiFileDownloadLine,
   RiFileTextLine,
+  RiImageLine,
   RiLayoutColumnLine,
+  RiLayoutGridLine,
+  RiLockLine,
+  RiPencilLine,
+  RiSeparator,
   RiSettings3Line,
+  RiText,
 } from "@remixicon/react";
+import { Maximize2, Minimize2 } from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { Counter } from "@/components/base/badges/counter";
+import { Button } from "@/components/base/buttons/button";
+import { Checkbox } from "@/components/base/checkbox/checkbox";
+import { Input } from "@/components/base/input/input";
+import { ModalFooter } from "@/components/base/modal/modal";
+import { SearchField } from "@/components/base/search-field/search-field";
 import {
   SegmentedControl,
   SegmentedControlItem,
 } from "@/components/base/segmented-control/segmented-control";
+import { Tab, TabList, TabPanel, Tabs } from "@/components/base/tabs/tabs";
+import { Textarea } from "@/components/base/textarea/textarea";
+import { layoutNames } from "@/lib/layouts";
 import {
-  SectionButtons,
-  SectionSummary,
-  SectionEditor,
-} from "./profile-sections";
+  available,
+  badge,
+  cards,
+  mix,
+  type Options,
+  resetOptions,
+  type Source,
+  slugs,
+  themes,
+} from "@/lib/model";
 import {
+  availableCards,
+  cardOptions,
+  type Graphic,
+  graphic,
+  parseDraft,
+  renderReadme,
+  type Section,
+  starter,
+  templates,
+} from "@/lib/readme";
+import {
+  type ProfileSection,
   profileSection,
   sectionMarkdown,
   showsLogos,
-  type ProfileSection,
 } from "@/lib/readme-sections";
-import { Checkbox } from "@/components/base/checkbox/checkbox";
-import { Button } from "@/components/base/buttons/button";
-import { Tabs, TabList, Tab, TabPanel } from "@/components/base/tabs/tabs";
-import { Input } from "@/components/base/input/input";
-import { Textarea } from "@/components/base/textarea/textarea";
-import { SearchField } from "@/components/base/search-field/search-field";
-import { ModalFooter } from "@/components/base/modal/modal";
-import { Counter } from "@/components/base/badges/counter";
-import { Picture, GalleryPicture, Controls, Dialog } from "./design";
+import { Controls, Dialog, GalleryPicture, Picture } from "./design";
 import {
-  graphic,
-  availableCards,
-  templates,
-  starter,
-  renderReadme,
-  parseDraft,
-  cardOptions,
-  type Section,
-  type Graphic,
-} from "@/lib/readme";
-import {
-  badge,
-  available,
-  cards,
-  slugs,
-  mix,
-  resetOptions,
-  themes,
-  type Source,
-  type Options,
-} from "@/lib/model";
+  SectionButtons,
+  SectionEditor,
+  SectionSummary,
+} from "./profile-sections";
 
 function isOrigin(value: string) {
   try {
@@ -498,6 +498,7 @@ export default function ReadmeBuilder({
         <div className="min-[861px]:hidden muted">
           Local links only.{" "}
           <button
+            type="button"
             className="underline text-accent-600"
             onClick={() => {
               setAddress(host);
@@ -925,6 +926,7 @@ export default function ReadmeBuilder({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3">
             {matches.map((i) => (
               <button
+                type="button"
                 key={i}
                 onClick={() => insert(i)}
                 aria-label={locked(i) ? "Unlock " + cards[i] : cards[i]}

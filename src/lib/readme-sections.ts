@@ -1,12 +1,12 @@
 import { isAccount, type Source } from "./model";
 
 import {
-  type IconStyle,
-  type Network,
-  iconStyles,
-  networks,
-  iconPath,
   detectNetwork,
+  type IconStyle,
+  iconPath,
+  iconStyles,
+  type Network,
+  networks,
 } from "./profile-icons";
 export const sectionNames = {
   about: "About Me",

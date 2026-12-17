@@ -1,8 +1,7 @@
-import { useState, useEffect, useCallback, useRef } from "react";
-import { needsStar, type Access } from "@/lib/access";
-import { imagePath, slugs, type Options } from "@/lib/model";
-
 import { createAuthClient } from "better-auth/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { type Access, needsStar } from "@/lib/access";
+import { imagePath, type Options, slugs } from "@/lib/model";
 export const client = createAuthClient();
 export function useAccess(source: string, awaitingStar: boolean) {
   const [viewer, setViewer] = useState<Access & { source?: string }>({});

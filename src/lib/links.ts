@@ -23,11 +23,7 @@ export function signature(source: string, index: number) {
 export function allowedImage(req: Request, source: string, index: number) {
   if (!needsStar(index)) return true;
   const token = new URL(req.url).searchParams.get("sig");
-  if (
-    !token ||
-    !/^[\w-]{24}$/.test(token) ||
-    (embedKey()?.length ?? 0) < 32
-  )
+  if (!token || !/^[\w-]{24}$/.test(token) || (embedKey()?.length ?? 0) < 32)
     return false;
   return timingSafeEqual(
     Buffer.from(token),

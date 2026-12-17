@@ -1,35 +1,36 @@
-import { layoutsFor } from "../src/lib/layouts";
-import { parseDraft } from "../src/lib/readme";
-import { starSeries, starHistory } from "../src/lib/history";
-import { test } from "node:test";
 import assert from "node:assert/strict";
-import { draw, milestone } from "../src/lib/draw";
+import { test } from "node:test";
 import {
-  cards,
-  slugs,
-  isAccount,
-  available,
-  userCard,
-  type Account,
-  parseUser,
-  defaults,
-  fromQuery,
-  mix,
-  parseRepo,
-  badge,
-  sizes,
-  type Size,
-  imagePath,
-  themes,
-} from "../src/lib/model";
-import example from "../src/lib/example.json";
-import { fitLines, textWidth } from "../src/lib/typography";
-import {
-  publicProjects,
   parseContributions,
+  publicProjects,
   sourceProjects,
 } from "../src/lib/account";
+import { draw, milestone } from "../src/lib/draw";
+import example from "../src/lib/example.json";
+import { starHistory, starSeries } from "../src/lib/history";
+import { layoutsFor } from "../src/lib/layouts";
+import {
+  type Account,
+  available,
+  badge,
+  cards,
+  defaults,
+  fromQuery,
+  imagePath,
+  isAccount,
+  mix,
+  parseRepo,
+  parseUser,
+  type Size,
+  sizes,
+  slugs,
+  themes,
+  userCard,
+} from "../src/lib/model";
+import { parseDraft } from "../src/lib/readme";
+import { fitLines, textWidth } from "../src/lib/typography";
 import { activityStats } from "../src/lib/user-art";
+
 const account: Account = {
   kind: "user",
   name: "example",

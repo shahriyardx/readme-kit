@@ -1,95 +1,81 @@
 "use client";
 
-import { useEffect, useState, useRef, type FormEvent } from "react";
 import {
-  ArrowRight,
-  Star,
-  LockKeyhole,
-  LogOut,
-  CircleCheck,
-  Check,
-  ChevronDown,
-  CodeXml,
-  Copy,
-  Download,
-  LoaderCircle,
-  ExternalLink,
-} from "lucide-react";
-import {
-  badge,
-  groups,
-  slugs,
-  available,
-  sizes,
-  cards,
-  resetOptions,
-  defaultTheme,
-  defaults,
-  mix,
-  parseRepo,
-  themes,
-  type Options,
-  type Source,
-  isAccount,
-  parseUser,
-} from "@/lib/model";
-import { layoutsFor, layoutNames } from "@/lib/layouts";
-import { download, type Format } from "@/lib/download";
-import example from "@/lib/example.json";
-
-import { Button, ButtonLink } from "@/components/base/buttons/button";
-import { CloseButton } from "@/components/base/buttons/close-button";
-import { Checkbox } from "@/components/base/checkbox/checkbox";
-import { Counter } from "@/components/base/badges/counter";
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@/components/base/segmented-control/segmented-control";
-import { Tabs, TabList, Tab, TabPanel } from "@/components/base/tabs/tabs";
-import { AppShell } from "@/components/application/app-shell/app-shell";
-import { CardLibrary } from "@/components/readme-kit/card-library";
-import { NavItem } from "@/components/application/dashboard/dashboard-sidebar";
-import {
-  RiLayoutGridLine,
-  RiFileTextLine,
-  RiBookMarkedLine,
-  RiStarLine,
-  RiBarChartLine,
-  RiUserLine,
-  RiTeamLine,
-  RiShareLine,
-  RiPriceTag3Line,
-  RiAwardLine,
+  RiAddLine,
   RiApps2Line,
+  RiArrowLeftLine,
+  RiArrowRightLine,
+  RiAwardLine,
+  RiBarChartLine,
+  RiBookMarkedLine,
+  RiFileTextLine,
+  RiFileZipLine,
   RiGithubLine,
   RiImageLine,
-  RiFileZipLine,
-  RiAddLine,
+  RiLayoutGridLine,
   RiPaletteLine,
-  RiArrowRightLine,
-  RiArrowLeftLine,
-  RiBookOpenLine,
+  RiPriceTag3Line,
+  RiShareLine,
+  RiStarLine,
+  RiTeamLine,
+  RiUserLine,
 } from "@remixicon/react";
-import { ModalFooter } from "@/components/base/modal/modal";
-import { Input } from "@/components/base/input/input";
-import { SocialButton } from "@/components/base/social-button/social-button";
-import { SearchField } from "@/components/base/search-field/search-field";
 import {
-  Accordion,
-  AccordionItem,
-} from "@/components/base/accordion/accordion";
-import { Chip } from "@/components/base/badges/chip";
-import {
-  Picture,
-  GalleryPicture,
-  Controls,
-  Choice,
-  Dialog,
-} from "@/components/readme-kit/design";
+  ChevronDown,
+  Download,
+  LoaderCircle,
+  LockKeyhole,
+  Star,
+} from "lucide-react";
 import dynamic from "next/dynamic";
-import { graphic, type Graphic } from "@/lib/readme";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { AppShell } from "@/components/application/app-shell/app-shell";
+import { NavItem } from "@/components/application/dashboard/dashboard-sidebar";
+import { Chip } from "@/components/base/badges/chip";
+import { Counter } from "@/components/base/badges/counter";
+import { Button } from "@/components/base/buttons/button";
+import { CloseButton } from "@/components/base/buttons/close-button";
+import { Checkbox } from "@/components/base/checkbox/checkbox";
+import { Input } from "@/components/base/input/input";
+import { ModalFooter } from "@/components/base/modal/modal";
+import { SearchField } from "@/components/base/search-field/search-field";
+import { Tab, TabList, TabPanel, Tabs } from "@/components/base/tabs/tabs";
+import { AccessDialog } from "@/components/readme-kit/access-dialog";
+import { CardLibrary } from "@/components/readme-kit/card-library";
+import {
+  Choice,
+  Controls,
+  Dialog,
+  GalleryPicture,
+  Picture,
+} from "@/components/readme-kit/design";
+import { Embed } from "@/components/readme-kit/embed";
+import { Guide } from "@/components/readme-kit/guide";
+import { StylePicker } from "@/components/readme-kit/style-picker";
 import { client, useAccess } from "@/hooks/use-access";
-import { project, projectUrl, needsStar, starDesigns } from "@/lib/access";
+import { needsStar } from "@/lib/access";
+import { download, type Format } from "@/lib/download";
+import example from "@/lib/example.json";
+import { layoutNames, layoutsFor } from "@/lib/layouts";
+import {
+  available,
+  badge,
+  cards,
+  defaults,
+  defaultTheme,
+  groups,
+  isAccount,
+  mix,
+  type Options,
+  parseRepo,
+  parseUser,
+  resetOptions,
+  type Source,
+  sizes,
+  slugs,
+  themes,
+} from "@/lib/model";
+import { type Graphic, graphic } from "@/lib/readme";
 
 const ReadmeBuilder = dynamic(
   () => import("@/components/readme-kit/readme-builder"),
@@ -111,231 +97,6 @@ const icons: Record<string, typeof RiStarLine> = {
   Profile: RiUserLine,
   Projects: RiApps2Line,
 };
-
-function Guide({ close }: { close: () => void }) {
-  return (
-    <Dialog
-      name="Using ReadmeKit"
-      close={close}
-      size="lg"
-      icon={RiBookOpenLine}
-    >
-      <Accordion
-        variant="divided"
-        defaultExpandedKeys={["Start with a profile or repository"]}
-      >
-        <AccordionItem
-          title="Start with a profile or repository"
-          id="Start with a profile or repository"
-        >
-          <div className="guide">
-            <p>
-              Enter a GitHub URL, <code>username</code> or{" "}
-              <code>owner/repo</code> and press Enter. Pick a style to apply it
-              to all images. Mix restores the original combination.
-            </p>
-          </div>
-        </AccordionItem>
-        <AccordionItem title="Build a README" id="Build a README">
-          <div className="guide">
-            <p>
-              The builder starts on Profile. Choose a template or add About Me,
-              Tech Stack, Social Links and Featured Projects. Switch to
-              Repository for a project README. Select a card in the sidebar to
-              append it to the live preview. Drag sections, use the arrow
-              controls, or move a focused handle with Space and the arrow keys.
-              Use Pair to place cards side by side. Check the preview, then copy
-              the Markdown or download README.md. Drafts stay in this browser
-              for each source.
-            </p>
-          </div>
-        </AccordionItem>
-        <AccordionItem title="Free and star designs" id="Free and star designs">
-          <div className="guide">
-            <p>
-              {cards.length - starDesigns.size} templates are free without an
-              account. You can preview all cards with your data. To edit or
-              export the other {starDesigns.size}, sign in with GitHub and
-              manually star{" "}
-              <a href={projectUrl} target="_blank" rel="noreferrer">
-                {project}
-              </a>
-              . Your readers can view published embeds without signing in.
-            </p>
-          </div>
-        </AccordionItem>
-        <AccordionItem
-          title="Customize and download"
-          id="Customize and download"
-        >
-          <div className="guide">
-            <p>
-              Open a card and choose Layout to compare designs, change the
-              aspect ratio, or hide the name and avatar. Choose Style to change
-              the theme, accent and corners. Set Corner radius to zero for
-              square corners, or apply a radius to all cards or badges. Gallery
-              cards always appear in landscape. The editor, downloads and embed
-              links use your chosen size. Settings last until you reload or
-              change the source.
-            </p>
-          </div>
-        </AccordionItem>
-        <AccordionItem
-          title="Keep your README updated"
-          id="Keep your README updated"
-        >
-          <div className="guide">
-            <p>
-              Copy Markdown from the editor to embed a live SVG. For public
-              READMEs, use a publicly reachable ReadmeKit deployment. Downloads
-              are static snapshots. To place two cards side by side, select Two
-              columns, choose a second image under Pair with and click Copy
-              pair.
-            </p>
-          </div>
-        </AccordionItem>
-        <AccordionItem
-          title="Where the numbers come from"
-          id="Where the numbers come from"
-        >
-          <div className="guide">
-            <p>
-              GitHub supplies repository statistics and{" "}
-              <a
-                href="https://docs.github.com/en/rest/activity/starring#get-repository-star-history"
-                target="_blank"
-                rel="noreferrer"
-              >
-                weekly star history
-              </a>
-              . The chart counts when current stars were added. Removed stars
-              are excluded. Missing history stays blank. GitHub rate limits and
-              repository settings can affect which images are available. The
-              server caches data for one hour.
-            </p>
-            <p>
-              Profile activity comes from the public contribution calendar.
-              Streaks count consecutive days in that calendar through its last
-              date. Project statistics exclude forks. Languages count public
-              projects by primary language. Cards with unavailable data stay
-              hidden.
-            </p>
-          </div>
-        </AccordionItem>
-        <AccordionItem title="Choose an image" id="Choose an image">
-          <div className="guide">
-            <p>
-              Filter the gallery by category. SVG preserves motion on animated
-              cards. PNG captures a single frame. Badges fit inline with README
-              text.
-            </p>
-            <p>Custom text appears in the shared URL. Keep it public.</p>
-          </div>
-        </AccordionItem>
-        <AccordionItem title="Account data" id="Account data">
-          <div className="guide">
-            <p>
-              ReadmeKit uses GitHub profile and email access to sign you in.
-              When GitHub sends a star or unstar event, we store your numeric
-              GitHub ID and star status even if you haven’t signed in yet.
-              Removing your star ends premium access. Published embeds stay
-              visible.
-            </p>
-          </div>
-        </AccordionItem>
-      </Accordion>
-    </Dialog>
-  );
-}
-
-function Embed({
-  path,
-  name,
-  second,
-}: {
-  path: string;
-  name: string;
-  second?: { path: string; name: string };
-}) {
-  const [tab, setTab] = useState(0),
-    [copied, setCopied] = useState("");
-  const ref = useRef<HTMLInputElement>(null);
-  const url = window.location.origin + path;
-  const pairImage = (label: string, src: string) =>
-    '<img width="49%" alt="' +
-    label +
-    '" src="' +
-    src.replaceAll("&", "&amp;") +
-    '" />';
-  const value = second
-    ? pairImage(name, url) +
-      " " +
-      pairImage(second.name, window.location.origin + second.path)
-    : [
-        "![" + name + "](" + url + ")",
-        '<img src="' + url.replaceAll("&", "&amp;") + '" alt="' + name + '" />',
-        url,
-      ][tab];
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      ref.current?.select();
-      if (!document.execCommand("copy")) return;
-    }
-    setCopied(value);
-    setTimeout(() => setCopied(""), 1600);
-  }
-  return (
-    <div className="embed">
-      <div className="tabs">
-        {second ? (
-          <b>Two-column README</b>
-        ) : (
-          <SegmentedControl
-            aria-label="Embed format"
-            selectedKeys={[String(tab)]}
-            onSelectionChange={(keys) => setTab(Number([...keys][0]))}
-          >
-            {["Markdown", "HTML", "Image URL"].map((t, i) => (
-              <SegmentedControlItem
-                className="text-[13px]"
-                id={String(i)}
-                key={t}
-              >
-                {t}
-              </SegmentedControlItem>
-            ))}
-          </SegmentedControl>
-        )}
-      </div>
-      <div className="copy flex gap-2">
-        <Input
-          className="min-w-0 flex-1"
-          aria-label="Embed code"
-          ref={ref}
-          value={value}
-          isReadOnly
-          leadingIcon={CodeXml}
-          onFocus={() => ref.current?.select()}
-        />
-        <Button
-          variant="secondary"
-          size="small"
-          onClick={copy}
-          leadingIcon={copied === value ? Check : Copy}
-        >
-          {copied === value
-            ? "Copied"
-            : "Copy " + (second ? "pair" : ["Markdown", "HTML", "URL"][tab])}
-        </Button>
-      </div>
-      {["localhost", "127.0.0.1", "[::1]"].includes(
-        window.location.hostname,
-      ) && <small>Local preview link. Public READMEs need a hosted URL.</small>}
-    </div>
-  );
-}
 
 function optionsFor(theme: number) {
   return mix.map((i) => defaults(theme === -1 ? i : theme));
@@ -903,6 +664,7 @@ export default function Gallery() {
               {visible.map((j) => (
                 <article className="tile" key={slugs[j]}>
                   <button
+                    type="button"
                     disabled={pending}
                     onClick={() => (locked(j) ? openAccess(j) : setActive(j))}
                     aria-label={(locked(j) ? "Unlock " : "Edit ") + cards[j]}
@@ -987,57 +749,18 @@ export default function Gallery() {
         )}
       </AppShell>
       {panel === "styles" && (
-        <Dialog
-          name="Gallery styles"
+        <StylePicker
+          repo={repo}
+          options={options[styleSample]}
+          thumbnail={locked(styleSample)}
+          index={styleSample}
+          theme={theme}
+          select={(value) => {
+            selectTheme(value);
+            close();
+          }}
           close={close}
-          size="studio"
-          icon={RiPaletteLine}
-        >
-          <div className="mb-3 flex justify-between items-center gap-2">
-            <span className="muted">
-              Choose one style for the gallery or mix styles across cards.
-            </span>
-            <Button
-              variant="secondary"
-              className="shrink-0"
-              onClick={() => {
-                selectTheme(-1);
-                close();
-              }}
-            >
-              Mix styles
-            </Button>
-          </div>
-          <div className="styleGrid">
-            {themes.map((name, index) => (
-              <button
-                key={name}
-                aria-label={name}
-                aria-pressed={theme === index}
-                onClick={() => {
-                  selectTheme(index);
-                  close();
-                }}
-              >
-                <Picture
-                  repo={repo}
-                  thumbnail={locked(styleSample)}
-                  index={styleSample}
-                  options={{
-                    ...options[styleSample],
-                    size: "landscape",
-                    theme: index,
-                    accent: "",
-                  }}
-                />
-                <span>
-                  {name}
-                  {theme === index && <Check size={16} />}
-                </span>
-              </button>
-            ))}
-          </div>
-        </Dialog>
+        />
       )}
       {panel === "guide" && <Guide close={close} />}
       {panel === "download" && (
@@ -1072,143 +795,29 @@ export default function Gallery() {
         </Dialog>
       )}
       {panel === "access" && (
-        <Dialog
+        <AccessDialog
+          target={targetReady ? unlock : null}
+          repo={repo}
+          options={options}
+          locked={locked}
+          viewer={viewer}
+          checking={checking}
+          loading={pending && unlock !== null}
+          check={check}
+          signingIn={signingIn}
+          signIn={signIn}
+          authError={authError}
           close={close}
-          name={
-            targetReady
-              ? cards[unlock]
-              : viewer.login
-                ? "Your GitHub account"
-                : "Sign in with GitHub"
-          }
-        >
-          <div className="accessPanel flex flex-col gap-4">
-            {targetReady && (
-              <div className="grid place-items-center">
-                <Picture
-                  repo={repo}
-                  thumbnail={locked(unlock)}
-                  index={unlock}
-                  options={{ ...options[unlock], size: "landscape" }}
-                />
-              </div>
-            )}
-            {(checking && !viewer.source) || (pending && unlock !== null) ? (
-              <p role="status">Loading your account…</p>
-            ) : viewer.starred ? (
-              <>
-                <h3>
-                  <CircleCheck /> All designs unlocked
-                </h3>
-                <p>
-                  Signed in as <b>@{viewer.login}</b>. Thanks for starring
-                  ReadmeKit!
-                </p>
-                {targetReady && (
-                  <Button
-                    className="h-10"
-                    onClick={() => {
-                      close();
-                      if (!builder) setActive(unlock);
-                    }}
-                  >
-                    Use this design <ArrowRight />
-                  </Button>
-                )}
-              </>
-            ) : (
-              <>
-                <h3>
-                  <Star fill="#ffce60" /> Unlock {starDesigns.size} more designs
-                </h3>
-                <p>
-                  {viewer.login ? "Star " : "Sign in and star "}
-                  <a href={projectUrl} target="_blank" rel="noreferrer">
-                    {project}
-                  </a>{" "}
-                  on GitHub. Premium unlocks automatically. You can use{" "}
-                  {cards.length - starDesigns.size} free designs without an
-                  account.
-                </p>
-                {viewer.login ? (
-                  <>
-                    <p>
-                      Signed in as <b>@{viewer.login}</b>
-                    </p>
-                    <ButtonLink
-                      href={projectUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      leadingIcon={Star}
-                      trailingIcon={ExternalLink}
-                    >
-                      Star on GitHub
-                    </ButtonLink>
-                    <p role="status">
-                      Already starred? This window updates when GitHub confirms
-                      your star.
-                    </p>
-                    {viewer.error && (
-                      <Button variant="secondary" onClick={() => check()}>
-                        Try again
-                      </Button>
-                    )}
-                  </>
-                ) : viewer.configured === false ? (
-                  <p className="setup" role="status">
-                    GitHub sign-in hasn’t been configured on this site yet. The
-                    free designs are ready to use.
-                  </p>
-                ) : viewer.configured ? (
-                  <SocialButton
-                    brand="github"
-                    fullWidth
-                    appearance="black"
-                    disabled={signingIn}
-                    onClick={signIn}
-                  >
-                    Continue with GitHub
-                  </SocialButton>
-                ) : (
-                  <Button
-                    variant="secondary"
-                    disabled={checking}
-                    onClick={() => check()}
-                  >
-                    {checking ? "Connecting…" : "Retry connection"}
-                  </Button>
-                )}
-              </>
-            )}
-            {(viewer.error || authError) && (
-              <p role="alert">{viewer.error || authError}</p>
-            )}
-            {viewer.login ? (
-              <button
-                className="reset text-body-medium text-text-secondary inline-flex items-center justify-center gap-2"
-                disabled={checking}
-                onClick={async () => {
-                  await check(true);
-                  close();
-                }}
-              >
-                <LogOut size={16} />
-                Sign out
-              </button>
-            ) : (
-              <button
-                className="reset text-body-medium text-text-secondary inline-flex items-center justify-center gap-2"
-                onClick={() => {
-                  showCategory(allImages);
-                  setOnlyFree(true);
-                  close();
-                }}
-              >
-                Browse free designs
-              </button>
-            )}
-          </div>
-        </Dialog>
+          use={() => {
+            close();
+            if (!builder) setActive(unlock);
+          }}
+          browseFree={() => {
+            showCategory(allImages);
+            setOnlyFree(true);
+            close();
+          }}
+        />
       )}
       {active !== null && locked(active) && (
         <Dialog name="Verify access" close={close}>
@@ -1380,6 +989,7 @@ export default function Gallery() {
               options={o}
               headerAction={
                 <button
+                  type="button"
                   className="text-accent-600 text-caption-1-medium hover:underline aria-disabled:text-text-secondary aria-disabled:no-underline"
                   aria-disabled={
                     !options.some(
@@ -1413,6 +1023,7 @@ export default function Gallery() {
               }
               radiusAction={
                 <button
+                  type="button"
                   className="text-accent-600 text-caption-1-medium hover:underline aria-disabled:text-text-secondary aria-disabled:no-underline"
                   aria-disabled={
                     !options.some(

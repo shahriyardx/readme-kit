@@ -1,6 +1,6 @@
-import { isAccount, cards, slugs, type Source, type Options } from "./model";
-import { fitLines } from "./typography";
 import type { Painter } from "./extra";
+import { cards, isAccount, type Options, type Source, slugs } from "./model";
+import { fitLines } from "./typography";
 
 const sum = (a: number[]) => a.reduce((n, v) => n + v, 0);
 const num = (n: number) => n.toLocaleString("en-US");

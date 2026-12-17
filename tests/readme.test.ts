@@ -6,17 +6,17 @@ import {
   type Account,
   defaults,
   imagePath,
-  slugs,
   type Source,
+  slugs,
 } from "../src/lib/model";
 import {
-  templates,
-  starter,
   availableCards,
-  renderReadme,
   graphic,
   parseDraft,
+  renderReadme,
   type Section,
+  starter,
+  templates,
 } from "../src/lib/readme";
 
 const host = "https://images.example.org";

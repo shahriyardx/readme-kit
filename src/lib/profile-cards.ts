@@ -1,8 +1,8 @@
-import { stackName, type Technology } from "./stack";
 import qrcode from "qrcode-generator";
-import { textWidth } from "./typography";
-import { cards, palettes, slugs, type Account, type Options } from "./model";
 import type { Painter } from "./extra";
+import { type Account, cards, type Options, palettes, slugs } from "./model";
+import { stackName, type Technology } from "./stack";
+import { textWidth } from "./typography";
 
 const num = (n: number) => n.toLocaleString("en-US");
 const total = (counts: number[]) => counts.reduce((s, n) => s + n, 0);
@@ -45,7 +45,7 @@ function readableBrand(brand: string, bg: string, foreground: string) {
   const luminance = (channels: number[]) =>
     channels.reduce(
       (sum, value, i) =>
-        sum + Math.pow(value / 255, 2.2) * [0.2126, 0.7152, 0.0722][i],
+        sum + (value / 255) ** 2.2 * [0.2126, 0.7152, 0.0722][i],
       0,
     ) + 0.05;
   const base = luminance(rgb(bg));

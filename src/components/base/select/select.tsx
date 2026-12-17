@@ -1,7 +1,18 @@
 "use client";
 
-import { createContext, useContext, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode, Ref } from "react";
+import {
+  createContext,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import type {
+  ListBoxItemProps as AriaListBoxItemProps,
+  SelectProps as AriaSelectProps,
+  SelectValueRenderProps as AriaSelectValueRenderProps,
+} from "react-aria-components";
 import {
   Button as AriaButton,
   ListBox as AriaListBox,
@@ -9,11 +20,6 @@ import {
   Popover as AriaPopover,
   Select as AriaSelect,
   SelectValue as AriaSelectValue,
-} from "react-aria-components";
-import type {
-  ListBoxItemProps as AriaListBoxItemProps,
-  SelectProps as AriaSelectProps,
-  SelectValueRenderProps as AriaSelectValueRenderProps,
 } from "react-aria-components";
 import {
   MENU_ITEM,
@@ -25,10 +31,16 @@ import {
   MENU_POPOVER_WIDTH,
 } from "@/components/base/dropdown/menu-styles";
 import { Label } from "@/components/base/input/label";
-import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";
 import { ChevronDownSmall } from "@/components/foundations/icons/chevrons";
+import {
+  ScrollFade,
+  useScrollFade,
+} from "@/components/foundations/scroll-fade/scroll-fade";
 import { cx } from "@/utils/cx";
-import { useDismissOnOutsidePress, useTriggerToggle } from "@/utils/use-dismiss-on-outside-press";
+import {
+  useDismissOnOutsidePress,
+  useTriggerToggle,
+} from "@/utils/use-dismiss-on-outside-press";
 
 /**
  * Figma source: Board UI → dashboard 1 dropdown triggers ("All prices" filter
@@ -64,7 +76,10 @@ export type SelectSize = "sm" | "md";
 
 export type SelectVariant = "compact" | "comfortable";
 
-const SelectStyleContext = createContext<{ size: SelectSize; variant: SelectVariant }>({
+const SelectStyleContext = createContext<{
+  size: SelectSize;
+  variant: SelectVariant;
+}>({
   size: "md",
   variant: "compact",
 });
@@ -86,7 +101,9 @@ export interface SelectProps<T extends object>
   items?: Iterable<T>;
   /** Customise the trigger's rendered value (e.g. a compact flag + dial code).
    *  Falls back to the selected item's own content when omitted. */
-  renderValue?: ReactNode | ((values: AriaSelectValueRenderProps<T>) => ReactNode);
+  renderValue?:
+    | ReactNode
+    | ((values: AriaSelectValueRenderProps<T>) => ReactNode);
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -114,7 +131,10 @@ export function Select<T extends object>({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLElement>(null);
   const [isOpen, setIsOpen] = useState(false);
-  useDismissOnOutsidePress(isOpen, () => setIsOpen(false), [triggerRef, popoverRef]);
+  useDismissOnOutsidePress(isOpen, () => setIsOpen(false), [
+    triggerRef,
+    popoverRef,
+  ]);
   // Pressing the trigger while open closes the popover instead of reopening
   const allowOpenChange = useTriggerToggle(isOpen, triggerRef);
   const compact = variant === "compact";
@@ -125,7 +145,11 @@ export function Select<T extends object>({
       {...props}
       isOpen={isOpen}
       onOpenChange={(o) => allowOpenChange(o) && setIsOpen(o)}
-      className={cx("group flex flex-col", label ? "gap-1" : undefined, className)}
+      className={cx(
+        "group flex flex-col",
+        label ? "gap-1" : undefined,
+        className,
+      )}
     >
       {({ isOpen, isRequired }) => (
         <>
@@ -196,13 +220,21 @@ export function Select<T extends object>({
  * chosen year, not on its first). React Aria's own scroll on open does not
  * run for a pointer open here; it still keeps the keyboard's row in view.
  */
-function SelectList<T extends object>({ items, children }: { items?: Iterable<T>; children: ReactNode }) {
+function SelectList<T extends object>({
+  items,
+  children,
+}: {
+  items?: Iterable<T>;
+  children: ReactNode;
+}) {
   const { size, variant } = useContext(SelectStyleContext);
   const fade = useScrollFade();
   const listRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const list = listRef.current;
-    const selected = list?.querySelector<HTMLElement>('[role="option"][aria-selected="true"]');
+    const selected = list?.querySelector<HTMLElement>(
+      '[role="option"][aria-selected="true"]',
+    );
     if (!list || !selected || list.scrollHeight <= list.clientHeight) return;
     // Layout offsets, not client rects: the panel is still scaled while it enters.
     const top = selected.offsetTop - list.offsetTop;
@@ -219,7 +251,11 @@ function SelectList<T extends object>({ items, children }: { items?: Iterable<T>
           "min-h-0 overflow-y-auto overscroll-contain scroll-pt-6",
           // Six rows and half of the seventh, so a longer list reads as one
           // that scrolls; the comfortable menu keeps its 240px.
-          variant === "comfortable" ? "max-h-[240px]" : size === "sm" ? "max-h-[219px]" : "max-h-[232px]",
+          variant === "comfortable"
+            ? "max-h-[240px]"
+            : size === "sm"
+              ? "max-h-[219px]"
+              : "max-h-[232px]",
         )}
       >
         {children}
@@ -229,7 +265,8 @@ function SelectList<T extends object>({ items, children }: { items?: Iterable<T>
   );
 }
 
-export interface SelectItemProps extends Omit<AriaListBoxItemProps, "children"> {
+export interface SelectItemProps
+  extends Omit<AriaListBoxItemProps, "children"> {
   children?: ReactNode;
 }
 

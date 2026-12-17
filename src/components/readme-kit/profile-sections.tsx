@@ -1,44 +1,44 @@
-import { TechnologyList } from "./stack-picker";
 import {
-  RiUserLine,
-  RiCodeSSlashLine,
-  RiLinksLine,
-  RiFoldersLine,
-  RiPencilLine,
   RiAddLine,
-  RiDeleteBinLine,
   RiArrowUpLine,
+  RiCodeSSlashLine,
+  RiDeleteBinLine,
+  RiFoldersLine,
+  RiLinksLine,
+  RiPencilLine,
+  RiUserLine,
 } from "@remixicon/react";
-import {
-  iconStyles,
-  iconPath,
-  networks,
-  networkKeys,
-  detectNetwork,
-  type IconStyle,
-  type Network,
-} from "@/lib/profile-icons";
+import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
+import { ModalFooter } from "@/components/base/modal/modal";
 import {
   SegmentedControl,
   SegmentedControlItem,
 } from "@/components/base/segmented-control/segmented-control";
-import { Button } from "@/components/base/buttons/button";
-import { ModalFooter } from "@/components/base/modal/modal";
-import { Input } from "@/components/base/input/input";
 import { Textarea } from "@/components/base/textarea/textarea";
-import { Dialog, Choice } from "./design";
-import { type Source } from "@/lib/model";
+import type { Source } from "@/lib/model";
 import {
-  sectionNames,
-  sectionMarkdown,
-  validProfileSection,
-  stackItems,
-  safeLink,
+  detectNetwork,
+  type IconStyle,
+  iconPath,
+  iconStyles,
+  type Network,
+  networkKeys,
+  networks,
+} from "@/lib/profile-icons";
+import {
+  type LinkEntry,
+  type ProfileSection,
   projectChoices,
   type SectionType,
-  type ProfileSection,
-  type LinkEntry,
+  safeLink,
+  sectionMarkdown,
+  sectionNames,
+  stackItems,
+  validProfileSection,
 } from "@/lib/readme-sections";
+import { Choice, Dialog } from "./design";
+import { TechnologyList } from "./stack-picker";
 
 const icons = {
   about: RiUserLine,
@@ -74,6 +74,7 @@ export function SectionSummary({
   const Icon = icons[section.type];
   return (
     <button
+      type="button"
       className="flex items-center gap-2 p-1 w-full text-left rounded-lg hover:bg-background-secondary-default"
       onClick={open}
       aria-label={"Edit " + sectionNames[section.type]}
@@ -131,6 +132,7 @@ function LogoStyle({
       </SegmentedControl>
       <div
         className="flex flex-wrap items-center gap-1.5 mt-2 p-3 rounded-xl border border-separator-border bg-background-secondary-default max-h-36 overflow-auto"
+        role="group"
         aria-label="Icon preview"
       >
         {items.length ? (

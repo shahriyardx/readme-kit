@@ -1,31 +1,30 @@
+import { needsStar } from "./access";
 import { validLayout } from "./layouts";
-import { validStack } from "./stack";
 import {
   available,
   badge,
   cards,
-  groups,
   defaults,
+  groups,
   isAccount,
   maxRadius,
-  validIconBg,
   mix,
+  type Options,
+  type Source,
   sizes,
   slugs,
   themes,
-  type Options,
-  type Source,
+  validIconBg,
 } from "./model";
-import { needsStar } from "./access";
-
 import {
-  type ProfileSection,
-  type SectionType,
   escapeMarkdown,
-  sectionMarkdown,
+  type ProfileSection,
   profileSection,
+  type SectionType,
+  sectionMarkdown,
   validProfileSection,
 } from "./readme-sections";
+import { validStack } from "./stack";
 export type Graphic = { slug: (typeof slugs)[number]; options: Options };
 export type Section =
   | ProfileSection

@@ -1,8 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components";
-import type { DialogRenderProps, ModalOverlayProps } from "react-aria-components";
+import type {
+  DialogRenderProps,
+  ModalOverlayProps,
+} from "react-aria-components";
+import {
+  Modal as AriaModal,
+  ModalOverlay as AriaModalOverlay,
+} from "react-aria-components";
 import {
   ModalBody,
   ModalDialog,
@@ -47,7 +53,8 @@ export type DrawerPlacement = "start" | "end" | "top" | "bottom";
 export type DrawerSize = "sm" | "md" | "lg";
 
 const styles = sortCx({
-  overlay: "group/drawer fixed inset-x-0 top-0 z-100 flex h-(--visual-viewport-height) p-2 sm:p-3",
+  overlay:
+    "group/drawer fixed inset-x-0 top-0 z-100 flex h-(--visual-viewport-height) p-2 sm:p-3",
   backdrop: [
     "absolute inset-0 bg-black/40",
     "transition-opacity duration-300 ease-out",
@@ -82,11 +89,13 @@ const styles = sortCx({
     },
     bottom: {
       overlay: "items-end",
-      modal: "max-h-[85%] motion-safe:data-[entering]:translate-y-[calc(100%+24px)] motion-safe:data-[exiting]:translate-y-[calc(100%+24px)]",
+      modal:
+        "max-h-[85%] motion-safe:data-[entering]:translate-y-[calc(100%+24px)] motion-safe:data-[exiting]:translate-y-[calc(100%+24px)]",
     },
     top: {
       overlay: "items-start",
-      modal: "max-h-[85%] motion-safe:data-[entering]:-translate-y-[calc(100%+24px)] motion-safe:data-[exiting]:-translate-y-[calc(100%+24px)]",
+      modal:
+        "max-h-[85%] motion-safe:data-[entering]:-translate-y-[calc(100%+24px)] motion-safe:data-[exiting]:-translate-y-[calc(100%+24px)]",
     },
   },
   // Side drawers only; top and bottom drawers span the screen.
@@ -97,7 +106,8 @@ const styles = sortCx({
   },
 });
 
-export interface DrawerProps extends Omit<ModalOverlayProps, "children" | "className" | "style"> {
+export interface DrawerProps
+  extends Omit<ModalOverlayProps, "children" | "className" | "style"> {
   /** The edge the panel slides in from. `start` and `end` follow the reading direction. */
   placement?: DrawerPlacement;
   /** Width of a start or end drawer: 320, 400 (default), or 600px. */
@@ -133,8 +143,13 @@ export function Drawer({
       className={cx(styles.overlay, edge.overlay, overlayClassName)}
     >
       <div aria-hidden className={styles.backdrop} />
-      <AriaModal className={cx(styles.modal, edge.modal, side && styles.size[size])}>
-        <ModalDialog aria-label={ariaLabel} className={cx(styles.dialog, className)}>
+      <AriaModal
+        className={cx(styles.modal, edge.modal, side && styles.size[size])}
+      >
+        <ModalDialog
+          aria-label={ariaLabel}
+          className={cx(styles.dialog, className)}
+        >
           {children}
         </ModalDialog>
       </AriaModal>
@@ -142,14 +157,14 @@ export function Drawer({
   );
 }
 
+export type {
+  ModalBodyProps as DrawerBodyProps,
+  ModalHeaderProps as DrawerHeaderProps,
+  ModalTriggerProps as DrawerTriggerProps,
+} from "@/components/base/modal/modal";
 export {
   ModalBody as DrawerBody,
   ModalFooter as DrawerFooter,
   ModalHeader as DrawerHeader,
   ModalTrigger as DrawerTrigger,
 };
-export type {
-  ModalBodyProps as DrawerBodyProps,
-  ModalHeaderProps as DrawerHeaderProps,
-  ModalTriggerProps as DrawerTriggerProps,
-} from "@/components/base/modal/modal";

@@ -1,11 +1,12 @@
 "use client";
 
-import { useDirection } from "@/components/foundations/direction/direction";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentType, HTMLAttributes, ReactNode, Ref } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useDirection } from "@/components/foundations/direction/direction";
 import { cx, sortCx } from "@/utils/cx";
 
-const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
  * Figma source: Board UI → "ai_chat" → Changes / Browser panel switcher
@@ -69,7 +70,12 @@ export interface PillTabListProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function PillTabList({ children, className, ref, ...props }: PillTabListProps) {
+export function PillTabList({
+  children,
+  className,
+  ref,
+  ...props
+}: PillTabListProps) {
   const direction = useDirection();
   const innerRef = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState<Thumb | null>(null);
@@ -91,9 +97,15 @@ export function PillTabList({ children, className, ref, ...props }: PillTabListP
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    const observeTabs = () => el.querySelectorAll("button").forEach(tab => ro.observe(tab));
+    const observeTabs = () =>
+      el.querySelectorAll("button").forEach((tab) => {
+        ro.observe(tab);
+      });
     observeTabs();
-    const mo = new MutationObserver(() => { observeTabs(); measure(); });
+    const mo = new MutationObserver(() => {
+      observeTabs();
+      measure();
+    });
     mo.observe(el, {
       attributes: true,
       childList: true,
@@ -186,7 +198,9 @@ export function PillTab({
         <Icon
           className={cx(
             "relative z-10 size-5 shrink-0",
-            isSelected ? styles.selectedIcon[variant] : "text-foreground-icon-secondary",
+            isSelected
+              ? styles.selectedIcon[variant]
+              : "text-foreground-icon-secondary",
           )}
           aria-hidden
         />

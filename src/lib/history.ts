@@ -17,9 +17,10 @@ export function starSeries(pages: StarWeek[][]) {
     .map((ts, index, times) => {
       if (index && ts - times[index - 1] > 8 * 86400)
         throw Error("Missing GitHub star weeks");
+      sum += weeks.get(ts)!;
       return {
         date: new Date(ts * 1000).toISOString().slice(0, 10),
-        value: (sum += weeks.get(ts)!),
+        value: sum,
       };
     });
 }

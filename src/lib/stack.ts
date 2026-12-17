@@ -48,6 +48,7 @@ export function validStack(value: unknown): value is string[] {
       !label ||
       label.trim() !== label ||
       label.length > 32 ||
+      // biome-ignore lint/suspicious/noControlCharactersInRegex: strips control characters from untrusted text.
       /[,<>\x00-\x1f]/.test(label) ||
       labels.has(key) ||
       rest.length

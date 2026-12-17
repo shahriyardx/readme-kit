@@ -1,17 +1,17 @@
+import { city, portrait } from "./images";
 import { nextTarget } from "./layout-data";
-import { textWidth, excerpt, fitLines } from "./typography";
-import { portrait, city } from "./images";
 import {
+  cards,
   cornerRadius,
   groups,
-  cards,
-  slugs,
+  isAccount,
+  type Options,
   palettes,
   type Repository,
   type Source,
-  isAccount,
-  type Options,
+  slugs,
 } from "./model";
+import { excerpt, fitLines, textWidth } from "./typography";
 export type Painter = {
   text: (
     x: number,
@@ -923,9 +923,8 @@ export function extra(
       );
     case "team": {
       const authors = new Map<string, number>();
-      r.recent?.forEach((c) =>
-        authors.set(c.author, (authors.get(c.author) || 0) + 1),
-      );
+      for (const c of r.recent ?? [])
+        authors.set(c.author, (authors.get(c.author) || 0) + 1);
       return list(
         "Last " + r.recent?.length + " commits",
         [...authors.entries()]

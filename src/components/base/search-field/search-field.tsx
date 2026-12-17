@@ -1,14 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
-import type { ComponentType, ReactNode } from "react";
-import { SearchField as AriaSearchField } from "react-aria-components";
-import type { SearchFieldProps as AriaSearchFieldProps } from "react-aria-components";
 import { RiSearchLine } from "@remixicon/react";
+import type { ComponentType, ReactNode } from "react";
+import { useRef, useState } from "react";
+import type { SearchFieldProps as AriaSearchFieldProps } from "react-aria-components";
+import { SearchField as AriaSearchField } from "react-aria-components";
 import { CloseButton } from "@/components/base/buttons/close-button";
 import { HintText } from "@/components/base/input/hint-text";
-import { InputBase } from "@/components/base/input/input";
 import type { InputSize } from "@/components/base/input/input";
+import { InputBase } from "@/components/base/input/input";
 import { Label } from "@/components/base/input/label";
 import { SpinnerGlyph } from "@/components/base/spinner/spinner";
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
@@ -31,9 +31,13 @@ import { cx } from "@/utils/cx";
  * does its job from the keyboard.
  */
 
-type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
+type IconComponent = ComponentType<{
+  className?: string;
+  "aria-hidden"?: boolean | "true" | "false";
+}>;
 
-export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className" | "children"> {
+export interface SearchFieldProps
+  extends Omit<AriaSearchFieldProps, "className" | "children"> {
   label?: ReactNode;
   hint?: ReactNode;
   placeholder?: string;
@@ -105,7 +109,10 @@ export function SearchField({
             ref={inputRef}
             size={size}
             placeholder={placeholder}
-            fieldClassName={cx(shape === "pill" && "rounded-full", fieldClassName)}
+            fieldClassName={cx(
+              shape === "pill" && "rounded-full",
+              fieldClassName,
+            )}
             className="[&::-webkit-search-cancel-button]:hidden"
             leadingAddon={
               // The icon and the light share one 20px box and cross-fade.
@@ -120,7 +127,8 @@ export function SearchField({
                   className={cx(
                     "absolute inset-0 flex items-center justify-center transition-[opacity,scale] duration-200 ease-out",
                     // Hidden, the light stays mounted for the fade but stops turning.
-                    !isLoading && "scale-75 opacity-0 [&_*]:[animation-play-state:paused]",
+                    !isLoading &&
+                      "scale-75 opacity-0 [&_*]:[animation-play-state:paused]",
                   )}
                 >
                   <SpinnerGlyph size="sm" />
@@ -139,7 +147,9 @@ export function SearchField({
                 onClick={clear}
                 className={cx(
                   "me-0.5 bg-background-tertiary-hover transition-[opacity,scale,color] duration-150 ease-out",
-                  isEmpty || isDisabled ? "pointer-events-none scale-50 opacity-0" : "scale-100 opacity-100",
+                  isEmpty || isDisabled
+                    ? "pointer-events-none scale-50 opacity-0"
+                    : "scale-100 opacity-100",
                 )}
               />
             }

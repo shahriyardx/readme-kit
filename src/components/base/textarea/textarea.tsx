@@ -1,23 +1,26 @@
 "use client";
 
 import {
+  type ReactNode,
+  type Ref,
   useContext,
   useLayoutEffect,
   useRef,
   useState,
-  type ReactNode,
-  type Ref,
 } from "react";
-import { Group as AriaGroup, TextArea as AriaTextArea } from "react-aria-components";
 import type { TextAreaProps as AriaTextAreaProps } from "react-aria-components";
-import { HintText } from "@/components/base/input/hint-text";
-import { Label } from "@/components/base/input/label";
 import {
+  Group as AriaGroup,
+  TextArea as AriaTextArea,
+} from "react-aria-components";
+import { HintText } from "@/components/base/input/hint-text";
+import {
+  type InputSize,
   TextField,
   TextFieldContext,
-  type InputSize,
   type TextFieldProps,
 } from "@/components/base/input/input";
+import { Label } from "@/components/base/input/label";
 import { cx, sortCx } from "@/utils/cx";
 
 /**
@@ -102,7 +105,8 @@ const textareaStyles = sortCx({
   },
 
   footer: "flex w-full items-start justify-between gap-3",
-  count: "ms-auto shrink-0 pt-px text-caption-1-medium text-text-tertiary tabular-nums",
+  count:
+    "ms-auto shrink-0 pt-px text-caption-1-medium text-text-tertiary tabular-nums",
 });
 
 /** Fallback line box for `text-body-regular` (14/20) before styles resolve. */
@@ -128,7 +132,8 @@ export function TextareaBase({
   const attachRef = (node: HTMLTextAreaElement | null) => {
     innerRef.current = node;
     if (typeof ref === "function") ref(node);
-    else if (ref) (ref as { current: HTMLTextAreaElement | null }).current = node;
+    else if (ref)
+      (ref as { current: HTMLTextAreaElement | null }).current = node;
   };
 
   // Measure from zero so the field shrinks back as well as grows. Reading the
@@ -144,7 +149,8 @@ export function TextareaBase({
       return;
     }
     const line =
-      parseFloat(window.getComputedStyle(field).lineHeight) || FALLBACK_LINE_HEIGHT;
+      parseFloat(window.getComputedStyle(field).lineHeight) ||
+      FALLBACK_LINE_HEIGHT;
     const ceiling = maxRows ? maxRows * line : Infinity;
     field.style.height = "0px";
     const next = Math.max(field.scrollHeight, rows * line);
@@ -180,7 +186,8 @@ export function TextareaBase({
           isDisabled &&
             "bg-input-disabled-background text-input-disabled-foreground",
           // Invalid
-          isInvalid && "bg-background-tertiary-error text-foreground-icon-error",
+          isInvalid &&
+            "bg-background-tertiary-error text-foreground-icon-error",
           ctx.fieldClassName,
           fieldClassName,
         )
@@ -257,7 +264,9 @@ export function Textarea({
   // The counter needs the value, and React Aria's render props don't carry it.
   // Controlled fields read straight from the prop; uncontrolled ones keep the
   // length here so a keystroke re-renders the counter and nothing else.
-  const [typedLength, setTypedLength] = useState(() => (defaultValue ?? "").length);
+  const [typedLength, setTypedLength] = useState(
+    () => (defaultValue ?? "").length,
+  );
   const count = value !== undefined ? value.length : typedLength;
 
   return (

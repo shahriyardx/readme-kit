@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { RiAddLine, RiLockLine } from "@remixicon/react";
+import { useState } from "react";
 import { Counter } from "@/components/base/badges/counter";
 import { SearchField } from "@/components/base/search-field/search-field";
-import { cards, slugs, type Source, type Options } from "@/lib/model";
+import { cards, type Options, type Source, slugs } from "@/lib/model";
 import { availableCards } from "@/lib/readme";
 import { GalleryPicture } from "./design";
 
@@ -89,6 +89,7 @@ export function CardLibrary({
             <p className="muted">No cards match.</p>
             {query && (
               <button
+                type="button"
                 className="mt-2 text-caption-1-medium text-button-ghost-foreground"
                 onClick={() => setQuery("")}
               >

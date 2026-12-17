@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import { Switch as AriaSwitch } from "react-aria-components";
 import type { SwitchProps as AriaSwitchProps } from "react-aria-components";
+import { Switch as AriaSwitch } from "react-aria-components";
 import { cx, sortCx } from "@/utils/cx";
 
 /**
@@ -40,7 +40,8 @@ export const switchSizes = sortCx({
   sm: {
     track: "h-4 w-7",
     trackRadius: { pill: "rounded-full", rectangle: "rounded-[3px]" },
-    onShadow: "shadow-[inset_0_1px_0_0_rgb(255_255_255/0.25),inset_0_0_0_0.5px_var(--color-accent-500)]",
+    onShadow:
+      "shadow-[inset_0_1px_0_0_rgb(255_255_255/0.25),inset_0_0_0_0.5px_var(--color-accent-500)]",
     thumb: "size-3",
     thumbRadius: { pill: "rounded-full", rectangle: "rounded-[1px]" },
     offset: "start-0.5 top-0.5",
@@ -51,7 +52,8 @@ export const switchSizes = sortCx({
   md: {
     track: "h-6 w-[42px]",
     trackRadius: { pill: "rounded-full", rectangle: "rounded-[4.5px]" },
-    onShadow: "shadow-[inset_0_1.5px_0_0_rgb(255_255_255/0.25),inset_0_0_0_0.75px_var(--color-accent-500)]",
+    onShadow:
+      "shadow-[inset_0_1.5px_0_0_rgb(255_255_255/0.25),inset_0_0_0_0.75px_var(--color-accent-500)]",
     thumb: "size-[18px]",
     thumbRadius: { pill: "rounded-full", rectangle: "rounded-[1.5px]" },
     offset: "start-[3px] top-[3px]",
@@ -146,7 +148,14 @@ export interface SwitchProps extends Omit<AriaSwitchProps, "children"> {
   ref?: Ref<HTMLLabelElement>;
 }
 
-export function Switch({ className, children, size = "md", shape = "pill", ref, ...props }: SwitchProps) {
+export function Switch({
+  className,
+  children,
+  size = "md",
+  shape = "pill",
+  ref,
+  ...props
+}: SwitchProps) {
   return (
     <AriaSwitch
       ref={ref}
@@ -163,7 +172,9 @@ export function Switch({ className, children, size = "md", shape = "pill", ref, 
         <>
           <SwitchTrack state={state} size={size} shape={shape} />
           {children != null && children !== false && (
-            <span className="text-body-medium text-text-primary">{children}</span>
+            <span className="text-body-medium text-text-primary">
+              {children}
+            </span>
           )}
         </>
       )}

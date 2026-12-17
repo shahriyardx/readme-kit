@@ -1,9 +1,9 @@
-import * as simple from "simple-icons";
-import { icons as plainIcons } from "@iconify-json/devicon-plain";
-import { type Technology, validStack } from "./stack";
 import { icons as devicon } from "@iconify-json/devicon";
+import { icons as plainIcons } from "@iconify-json/devicon-plain";
 import { icons as remix } from "@iconify-json/ri";
-import { networks, type Network, type IconStyle } from "./profile-icons";
+import * as simple from "simple-icons";
+import { type IconStyle, type Network, networks } from "./profile-icons";
+import { type Technology, validStack } from "./stack";
 import { textWidth } from "./typography";
 
 const aliases = new Map(
@@ -218,7 +218,7 @@ function symbol(name: string, network?: Network) {
     known: false,
   };
 }
-const escape = (s: string) =>
+const escapeXml = (s: string) =>
   s
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -236,6 +236,7 @@ export function logoSVG(
   style: Exclude<IconStyle, "text">,
   network?: Network,
 ) {
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: strips control characters from untrusted text.
   const chars = Array.from(name.replace(/[\x00-\x1f]/g, " ").trim());
   const label =
     chars.length > 36 ? chars.slice(0, 35).join("") + "…" : chars.join("");
@@ -257,5 +258,5 @@ export function logoSVG(
   const y = tile ? 8 : 7,
     side = tile ? 28 : 18;
   const shape = `<svg x="8" y="${y}" width="${side}" height="${side}" viewBox="0 0 ${glyph.width ?? size} ${glyph.height ?? size}" color="${mono ? "#191e27" : color}">${glyph.body}</svg>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"><title>${escape(label)}</title><rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="${tile ? 11 : 8}" fill="${background}" stroke="${dark ? "#363e4a" : "#d8dee5"}"/>${dark ? '<rect x="5" y="4" width="24" height="24" rx="6" fill="white"/>' : ""}${shape}${tile ? "" : `<text x="33" y="20.6" font-size="13" font-weight="600" font-family="Arial,Helvetica,sans-serif" fill="${dark ? "#fff" : "#20252d"}">${escape(label)}</text>`}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"><title>${escapeXml(label)}</title><rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="${tile ? 11 : 8}" fill="${background}" stroke="${dark ? "#363e4a" : "#d8dee5"}"/>${dark ? '<rect x="5" y="4" width="24" height="24" rx="6" fill="white"/>' : ""}${shape}${tile ? "" : `<text x="33" y="20.6" font-size="13" font-weight="600" font-family="Arial,Helvetica,sans-serif" fill="${dark ? "#fff" : "#20252d"}">${escapeXml(label)}</text>`}</svg>`;
 }
