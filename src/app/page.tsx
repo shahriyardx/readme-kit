@@ -79,16 +79,25 @@ import {
   AccordionItem,
 } from "@/components/base/accordion/accordion";
 import { Chip } from "@/components/base/badges/chip";
-import { Picture, GalleryPicture, Controls, Choice, Dialog } from "@/components/readme-kit/design";
+import {
+  Picture,
+  GalleryPicture,
+  Controls,
+  Choice,
+  Dialog,
+} from "@/components/readme-kit/design";
 import dynamic from "next/dynamic";
 import { graphic, type Graphic } from "@/lib/readme";
 import { client, useAccess } from "@/hooks/use-access";
 import { project, projectUrl, needsStar, starDesigns } from "@/lib/access";
 
-const ReadmeBuilder = dynamic(() => import("@/components/readme-kit/readme-builder"), {
-  ssr: false,
-  loading: () => <p className="muted">Loading builder…</p>,
-});
+const ReadmeBuilder = dynamic(
+  () => import("@/components/readme-kit/readme-builder"),
+  {
+    ssr: false,
+    loading: () => <p className="muted">Loading builder…</p>,
+  },
+);
 const allImages = "All images";
 const icons: Record<string, typeof RiStarLine> = {
   Stars: RiStarLine,
@@ -105,7 +114,12 @@ const icons: Record<string, typeof RiStarLine> = {
 
 function Guide({ close }: { close: () => void }) {
   return (
-    <Dialog name="Using ReadmeKit" close={close} size="lg" icon={RiBookOpenLine}>
+    <Dialog
+      name="Using ReadmeKit"
+      close={close}
+      size="lg"
+      icon={RiBookOpenLine}
+    >
       <Accordion
         variant="divided"
         defaultExpandedKeys={["Start with a profile or repository"]}
@@ -221,10 +235,11 @@ function Guide({ close }: { close: () => void }) {
         <AccordionItem title="Account data" id="Account data">
           <div className="guide">
             <p>
-              ReadmeKit uses GitHub profile and email access to sign you in. When
-              GitHub sends a star or unstar event, we store your numeric GitHub
-              ID and star status even if you haven’t signed in yet. Removing
-              your star ends premium access. Published embeds stay visible.
+              ReadmeKit uses GitHub profile and email access to sign you in.
+              When GitHub sends a star or unstar event, we store your numeric
+              GitHub ID and star status even if you haven’t signed in yet.
+              Removing your star ends premium access. Published embeds stay
+              visible.
             </p>
           </div>
         </AccordionItem>
@@ -325,6 +340,9 @@ function Embed({
 function optionsFor(theme: number) {
   return mix.map((i) => defaults(theme === -1 ? i : theme));
 }
+// Shown to signed-out visitors who have not picked a profile yet.
+const defaultProfile = "shadcn";
+
 export default function Gallery() {
   const [repo, setRepo] = useState<Source>(example);
   const profile = isAccount(repo);
@@ -333,12 +351,12 @@ export default function Gallery() {
   const [query, setQuery] = useState("");
   const [openingProfile, setOpeningProfile] = useState(true);
   function preferredProfile() {
-    return (
-      parseUser(input) ||
-      lastUser.current ||
-      viewer.login ||
-      (repo.name === example.name ? "shadcn" : repo.name.split("/")[0])
-    );
+    return parseUser(input) || lastUser.current || viewer.login;
+  }
+  function openProfile(target = preferredProfile()) {
+    if (!target && repo.name !== example.name) target = repo.name.split("/")[0];
+    setInput(target || defaultProfile);
+    load(target || defaultProfile, theme, !target);
   }
   function navigate(toBuilder: boolean, keepSource = false) {
     setOpeningProfile(toBuilder && !builder && !profile && !keepSource);
@@ -366,6 +384,7 @@ export default function Gallery() {
   const [onlyFree, setOnlyFree] = useState(false);
 
   const lastRepo = useRef(example.name);
+  const usingFallback = useRef(false);
   const lastUser = useRef("");
   const [input, setInput] = useState(example.name);
   const [pending, setPending] = useState(false);
@@ -391,7 +410,8 @@ export default function Gallery() {
   const [exportError, setExportError] = useState("");
   const controller = useRef<AbortController | null>(null);
   const search = useRef<HTMLInputElement>(null);
-  async function load(input: string, selectedStyle = theme) {
+  // fallback: a profile nobody picked, so keep it out of the URL and history.
+  async function load(input: string, selectedStyle = theme, fallback = false) {
     controller.current?.abort();
     const user = parseUser(input);
     const name = user || parseRepo(input);
@@ -417,12 +437,13 @@ export default function Gallery() {
         setError(result.error || "Unable to load GitHub data.");
         return;
       }
-      if (user) {
+      usingFallback.current = fallback;
+      if (user && !fallback) {
         lastUser.current = result.data.name;
         try {
           localStorage.setItem("bettergh:last-profile", result.data.name);
         } catch {}
-      } else lastRepo.current = result.data.name;
+      } else if (!user) lastRepo.current = result.data.name;
       setRepo(result.data);
       setStale(result.stale);
       setOptions(optionsFor(selectedStyle));
@@ -434,8 +455,7 @@ export default function Gallery() {
       window.history.replaceState(
         null,
         "",
-        (user ? "/?user=" : "/?repo=") +
-          result.data.name +
+        (fallback ? "/" : (user ? "/?user=" : "/?repo=") + result.data.name) +
           window.location.hash,
       );
     } catch {
@@ -486,9 +506,7 @@ export default function Gallery() {
   useEffect(() => {
     if (!openingProfile || !viewer.source) return;
     setOpeningProfile(false);
-    const target = preferredProfile();
-    setInput(target);
-    load(target);
+    openProfile(viewer.login || preferredProfile());
   }, [openingProfile, viewer.source]);
   const profileTab = openingProfile || (pending ? !!parseUser(input) : profile);
   const submit = (event: FormEvent) => {
@@ -562,9 +580,9 @@ export default function Gallery() {
       cards[i].toLowerCase().includes(query.trim().toLowerCase()),
   );
   const downloadable = matching.filter((j) => !locked(j));
-  const loginQuery = new URLSearchParams({
-    [profile ? "user" : "repo"]: repo.name,
-  });
+  const loginQuery = new URLSearchParams(
+    usingFallback.current ? {} : { [profile ? "user" : "repo"]: repo.name },
+  );
   if (builder) loginQuery.set("view", "builder");
   if (theme >= 0) loginQuery.set("style", themes[theme]);
   if (unlock !== null) loginQuery.set("card", slugs[unlock]);
@@ -741,9 +759,8 @@ export default function Gallery() {
           onSelectionChange={(key) => {
             const nextProfile = key === "profile";
             if (nextProfile === profile) return;
-            const target = nextProfile
-              ? preferredProfile()
-              : parseRepo(input) || lastRepo.current;
+            if (nextProfile) return openProfile();
+            const target = parseRepo(input) || lastRepo.current;
             setInput(target);
             load(target);
           }}
