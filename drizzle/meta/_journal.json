@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797492734398,
+      "tag": "0000_dazzling_triathlon",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797492884831,
+      "tag": "0001_pre_signup_stars",
+      "breakpoints": true
+    }
+  ]
+}
