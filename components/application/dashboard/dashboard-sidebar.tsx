@@ -1,6 +1,6 @@
 "use client";
 
-// BoardUI's dashboard sidebar, scoped to BetterGH navigation and account actions.
+// BoardUI's dashboard sidebar, scoped to ReadmeKit navigation and account actions.
 import type { ReactNode, ComponentType } from "react";
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 import { cx } from "@/utils/cx";
@@ -127,7 +127,7 @@ export function DashboardSidebar({
             className="flex items-center gap-2 px-2 pt-2 pb-1 font-semibold text-[21px] tracking-[-.055em]"
           >
             <img src="/icon.svg" alt="" width={32} height={32} />
-            BetterGH
+            ReadmeKit
           </a>
         )}
         {children}

@@ -1,7 +1,7 @@
 import "@fontsource-variable/inter";
 import "./style.css";
 export const metadata = {
-  title: "BetterGH — GitHub cards and README builder",
+  title: "ReadmeKit — GitHub cards and README builder",
   description:
     "Build GitHub READMEs with live star charts, profile cards, badges and contribution graphs. Choose a template, arrange sections and copy the Markdown.",
 };

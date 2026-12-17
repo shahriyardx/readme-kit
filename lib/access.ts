@@ -1,6 +1,6 @@
 import { slugs } from "./model";
 
-export const project = "shahriyardx/better-gh";
+export const project = "shahriyardx/readme-kit";
 export const projectUrl = "https://github.com/" + project;
 export const sponsorUrl = process.env.NEXT_PUBLIC_SPONSOR_URL;
 // The same allowlist drives gallery previews, starter templates, downloads and signed URLs.

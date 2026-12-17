@@ -25,7 +25,7 @@ export function useAccess(source: string, awaitingStar: boolean) {
         });
         result = await response.json();
       } catch {
-        result = { error: "Couldn’t reach BetterGH. Please try again." };
+        result = { error: "Couldn’t reach ReadmeKit. Please try again." };
       }
       if (id !== request.current) return;
       setChecking(false);

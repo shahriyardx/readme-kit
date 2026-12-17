@@ -7,8 +7,27 @@ import { userCard, slugs } from "../lib/model";
 
 const origin = "http://localhost:3000";
 const secret = () => randomBytes(32).toString("hex");
+test("published BetterGH embeds survive the ReadmeKit rename", () => {
+  const city = slugs.indexOf("city");
+  const req = new Request(origin + "/?sig=cMFSJaj5m8pjWaPCvxdLKv3q");
+  const env = process.env;
+  try {
+    process.env = {
+      ...env,
+      READMEKIT_SECRET: "",
+      BETTERGH_SECRET: "0123456789abcdef0123456789abcdef",
+    };
+    assert.ok(allowedImage(req, "example/code", city));
+    process.env.READMEKIT_SECRET = process.env.BETTERGH_SECRET;
+    delete process.env.BETTERGH_SECRET;
+    assert.ok(allowedImage(req, "example/code", city));
+  } finally {
+    process.env = env;
+  }
+});
+
 test("free routes stay public and premium links are scoped to a source and template", () => {
-  process.env.BETTERGH_SECRET = secret();
+  process.env.READMEKIT_SECRET = secret();
   const req = (token = "") => new Request(origin + "/?sig=" + token);
   const city = slugs.indexOf("city");
   const sig = signature("example/code", city);
@@ -41,7 +60,7 @@ test(
   async (t) => {
     Object.assign(process.env, {
       BETTER_AUTH_SECRET: secret(),
-      BETTERGH_SECRET: secret(),
+      READMEKIT_SECRET: secret(),
       BETTER_AUTH_URL: origin,
       GITHUB_CLIENT_ID: "test-id",
       GITHUB_CLIENT_SECRET: secret(),
@@ -55,7 +74,7 @@ test(
     const { user, deliveries, membership } = await import("../lib/schema");
     const { inArray } = await import("drizzle-orm");
     const ids = Array.from({ length: 4 }, () => randomInt(10 ** 11, 10 ** 12));
-    const emails = ids.map((id) => id + "@bettergh.invalid");
+    const emails = ids.map((id) => id + "@readmekit.invalid");
     t.after(async () => {
       await db.delete(user).where(inArray(user.email, emails));
       await db

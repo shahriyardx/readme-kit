@@ -740,7 +740,7 @@ export default function ReadmeBuilder({
           )}
           {local && hasImages && (
             <p className="notice mb-3">
-              Local preview. Set a public BetterGH image host before publishing
+              Local preview. Set a public ReadmeKit image host before publishing
               on GitHub.
             </p>
           )}
@@ -959,7 +959,7 @@ export default function ReadmeBuilder({
         <Dialog
           name="Image host"
           close={() => setDialog(null)}
-          description="Use a public BetterGH deployment. This browser remembers the host for all drafts. Premium links require the same signing key."
+          description="Use a public ReadmeKit deployment. This browser remembers the host for all drafts. Premium links require the same signing key."
           footer={
             <ModalFooter>
               <Button
@@ -984,7 +984,7 @@ export default function ReadmeBuilder({
           <Input
             label="HTTPS origin"
             value={address}
-            placeholder="https://cards.example.com"
+            placeholder="https://readmekit.example"
             onChange={setAddress}
           />
         </Dialog>

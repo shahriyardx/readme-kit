@@ -78,7 +78,7 @@ export function badgeImage(
         tags: ["Tags", num(repo.tags)],
         last: ["Last commit", repo.recent?.[0]?.date || "—"],
         used: ["Used by", num(repo.dependents)],
-        custom: [o.title || "Built with", o.subtitle || "BetterGH"],
+        custom: [o.title || "Built with", o.subtitle || "ReadmeKit"],
       };
   const [label, value] = data[slugs[index].replace(/^user-/, "").split("-")[0]];
   const accent = /^#[a-f0-9]{6}$/i.test(o.accent)

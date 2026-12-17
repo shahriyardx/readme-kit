@@ -84,8 +84,8 @@ export function draw(r: Source, k: number, o: Options) {
     dimension = sizes[o.size] || sizes.landscape;
   const isEditorial = o.layout === "editorial";
   const embedded = isEditorial
-    ? process.env.BETTERGH_SERIF
-    : process.env.BETTERGH_FONT;
+    ? process.env.READMEKIT_SERIF
+    : process.env.READMEKIT_FONT;
   const style = embedded
     ? `<style>@font-face{font-family:${isEditorial ? "Fraunces" : "Jakarta"};src:url(data:font/woff2;base64,${embedded}) format('woff2');font-style:normal;font-weight:200 800}</style>`
     : "";

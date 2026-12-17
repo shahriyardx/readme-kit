@@ -20,6 +20,6 @@ const config: NextConfig = {
   serverExternalPackages: ["simple-icons"],
   devIndicators: false,
   poweredByHeader: false,
-  env: { BETTERGH_FONT: font, BETTERGH_SERIF: editorialFont },
+  env: { READMEKIT_FONT: font, READMEKIT_SERIF: editorialFont },
 };
 export default config;

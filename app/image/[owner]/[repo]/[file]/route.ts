@@ -12,7 +12,7 @@ export async function GET(
     return new Response("Unknown card", { status: 404 });
   if (!allowedImage(req, owner + "/" + repo, index))
     return new Response(
-      "Open BetterGH to unlock this design and copy its signed embed.",
+      "Open ReadmeKit to unlock this design and copy its signed embed.",
       { status: 403, headers: { "Cache-Control": "no-store" } },
     );
   const result = await repository(owner + "/" + repo);

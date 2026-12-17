@@ -105,7 +105,7 @@ const icons: Record<string, typeof RiStarLine> = {
 
 function Guide({ close }: { close: () => void }) {
   return (
-    <Dialog name="Using BetterGH" close={close} size="lg" icon={RiBookOpenLine}>
+    <Dialog name="Using ReadmeKit" close={close} size="lg" icon={RiBookOpenLine}>
       <Accordion
         variant="divided"
         defaultExpandedKeys={["Start with a profile or repository"]}
@@ -173,7 +173,7 @@ function Guide({ close }: { close: () => void }) {
           <div className="guide">
             <p>
               Copy Markdown from the editor to embed a live SVG. For public
-              READMEs, use a publicly reachable BetterGH deployment. Downloads
+              READMEs, use a publicly reachable ReadmeKit deployment. Downloads
               are static snapshots. To place two cards side by side, select Two
               columns, choose a second image under Pair with and click Copy
               pair.
@@ -221,7 +221,7 @@ function Guide({ close }: { close: () => void }) {
         <AccordionItem title="Account data" id="Account data">
           <div className="guide">
             <p>
-              BetterGH uses GitHub profile and email access to sign you in. When
+              ReadmeKit uses GitHub profile and email access to sign you in. When
               GitHub sends a star or unstar event, we store your numeric GitHub
               ID and star status even if you haven’t signed in yet. Removing
               your star ends premium access. Published embeds stay visible.
@@ -1085,7 +1085,7 @@ export default function Gallery() {
                 </h3>
                 <p>
                   Signed in as <b>@{viewer.login}</b>. Thanks for starring
-                  BetterGH!
+                  ReadmeKit!
                 </p>
                 {targetReady && (
                   <Button

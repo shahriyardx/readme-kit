@@ -4,7 +4,7 @@ export const api = "https://api.github.com/";
 export async function read(url: string, accept = "application/json") {
   const headers: Record<string, string> = {
     Accept: accept,
-    "User-Agent": "BetterGH",
+    "User-Agent": "ReadmeKit",
   };
   if (url.startsWith(api)) {
     headers.Accept = "application/vnd.github+json";

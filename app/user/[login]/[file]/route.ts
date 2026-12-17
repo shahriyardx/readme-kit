@@ -13,7 +13,7 @@ export async function GET(
   if (index < 0) return new Response("Unknown profile card", { status: 404 });
   if (!allowedImage(req, login, index))
     return new Response(
-      "Open BetterGH to unlock this design and copy its signed embed.",
+      "Open ReadmeKit to unlock this design and copy its signed embed.",
       { status: 403, headers: { "Cache-Control": "no-store" } },
     );
   const result = await account(login);

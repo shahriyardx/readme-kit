@@ -54,7 +54,7 @@ export function AppShell({
                 target="_blank"
                 rel="noreferrer"
               >
-                Sponsor BetterGH
+                Sponsor ReadmeKit
               </ButtonLink>
             )}
             <Button
@@ -101,7 +101,7 @@ export function AppShell({
         isOpen={navOpen}
         onOpenChange={setNavOpen}
       >
-        <DrawerHeader title="BetterGH" />
+        <DrawerHeader title="ReadmeKit" />
         {navOpen && sidebar(true)}
       </Drawer>
       <main
@@ -122,7 +122,7 @@ export function AppShell({
               />
               <div className="flex items-center gap-1 font-semibold tracking-tight lg:hidden">
                 <img width="27" height="27" src="/icon.svg" alt="" />
-                BetterGH
+                ReadmeKit
               </div>
               <h1 className="max-lg:sr-only text-title-2-semibold">{title}</h1>
             </div>
@@ -134,7 +134,7 @@ export function AppShell({
                 href={projectUrl}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Star BetterGH on GitHub"
+                aria-label="Star ReadmeKit on GitHub"
                 className="[&>svg]:text-amber-500"
               >
                 <span className="hidden sm:inline">

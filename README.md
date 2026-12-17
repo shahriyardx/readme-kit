@@ -1,4 +1,4 @@
-# BetterGH
+# ReadmeKit
 
 Generate GitHub README graphics for a profile or a repository. Choose from 46 profile templates, 70 repository templates and 13 themes. Build a README, copy a live embed or download SVGs and PNGs individually, in pairs or as a ZIP.
 
@@ -40,21 +40,21 @@ For additional controls, run `npx boardui add <component>` and review the genera
 
 The hosted gallery has **23 free card designs** (13 repository and 10 profile) and **93 star-locked designs**. All 13 styles and every README starter are available without sign-in. Unsigned embeds for designs that became premium need replacement with signed links. The list in [lib/access.ts](lib/access.ts) controls the split. Locked thumbnails show the selected public data at preview resolution. Free downloads, paired exports and ZIPs exclude locked designs. A GitHub star grants access and does not collect payment. For financial support, set `NEXT_PUBLIC_SPONSOR_URL` to an active funding page before building.
 
-Review [GitHub’s acceptable use policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies#4-spam-and-inauthentic-activity) before a public launch. Conditioning access on stars risks being treated as incentivized engagement. BetterGH never stars repositories on anyone’s behalf.
+Review [GitHub’s acceptable use policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies#4-spam-and-inauthentic-activity) before a public launch. Conditioning access on stars risks being treated as incentivized engagement. ReadmeKit never stars repositories on anyone’s behalf.
 
 ### Configure a deployment
 
 1. Create a PostgreSQL database. Set `DATABASE_URL` in the server environment or in an ignored `.env.local`. See [.env.example](.env.example) for all variables. Run `npm run db:migrate` from the project root. Use `npm run db:generate` after editing [the Drizzle schema](lib/schema.ts).
-2. Set `BETTER_AUTH_URL` to the site origin, such as `https://cards.example.com`. Generate three separate values with `openssl rand -hex 32` for `BETTER_AUTH_SECRET`, `BETTERGH_SECRET` and `GITHUB_WEBHOOK_SECRET`. All instances need the same values. Changing `BETTERGH_SECRET` invalidates existing premium embed links.
-3. Register a [GitHub OAuth app](https://github.com/settings/applications/new) with that homepage and the callback URL `https://cards.example.com/api/auth/callback/github`. Set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. Use separate credentials for localhost. [Better Auth](https://better-auth.com/docs/authentication/github) requests profile and email access. OAuth tokens are encrypted in PostgreSQL.
-4. Deploy with a public HTTPS URL. Under **Settings → Webhooks** for the public repository `shahriyardx/better-gh`, add `https://cards.example.com/api/webhooks/github`. Select `application/json`, enter the same `GITHUB_WEBHOOK_SECRET`, enable SSL verification, and subscribe to **Stars** only. GitHub cannot deliver directly to localhost. Use a development webhook forwarder for local testing. A fork targeting a different repository should change `project` in [lib/access.ts](lib/access.ts) and use a separate database.
+2. Set `BETTER_AUTH_URL` to the site origin, such as `https://readmekit.example`. Generate three separate values with `openssl rand -hex 32` for `BETTER_AUTH_SECRET`, `READMEKIT_SECRET` and `GITHUB_WEBHOOK_SECRET`. All instances need the same values. For existing deployments, reuse the original signing key. ReadmeKit still reads `BETTERGH_SECRET` when `READMEKIT_SECRET` is empty. Changing the key invalidates published premium embeds.
+3. Register a [GitHub OAuth app](https://github.com/settings/applications/new) with that homepage and the callback URL `https://readmekit.example/api/auth/callback/github`. Set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. Use separate credentials for localhost. [Better Auth](https://better-auth.com/docs/authentication/github) requests profile and email access. OAuth tokens are encrypted in PostgreSQL.
+4. Deploy with a public HTTPS URL. Under **Settings → Webhooks** for the public repository `shahriyardx/readme-kit`, add `https://readmekit.example/api/webhooks/github`. Select `application/json`, enter the same `GITHUB_WEBHOOK_SECRET`, enable SSL verification, and subscribe to **Stars** only. GitHub cannot deliver directly to localhost. Use a development webhook forwarder for local testing. A fork targeting a different repository should change `project` in [lib/access.ts](lib/access.ts) and use a separate database.
 5. Restart the app. Check that `/api/auth/ok` returns `{"ok":true}` and that the webhook ping returned 204. Test a star before first sign-in, then remove it and return to the site. The account should lose access to new premium exports. A new star restores access. If login is unavailable, verify the server variables and hostname. The free gallery still works without a database.
 
 ### How access stays current
 
 - The [Stars webhook](https://docs.github.com/en/webhooks/webhook-events-and-payloads#star) verifies the HMAC-SHA256 signature over the exact request body and checks the repository. It stores the numeric GitHub sender ID and star state even before signup. Delivery IDs prevent a duplicate event from reversing a later change.
 - Better Auth links the account using the same numeric GitHub ID. If no state exists, the first authenticated gallery request calls [GitHub’s star check](https://docs.github.com/en/rest/activity/starring#check-if-a-repository-is-starred-by-the-authenticated-user) once. Both true and false results persist. Errors can be retried. Subsequent checks read PostgreSQL. A webhook arriving during that first lookup takes precedence.
-- The unlock dialog refreshes from BetterGH while visible. Returning to the tab and downloading premium designs also refresh access. Card renders never call GitHub for membership. Star events are applied in delivery order. Monitor failed or out-of-order deliveries and [redeliver missed events](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries) in order. GitHub does not retry failed deliveries automatically.
+- The unlock dialog refreshes from ReadmeKit while visible. Returning to the tab and downloading premium designs also refresh access. Card renders never call GitHub for membership. Star events are applied in delivery order. Monitor failed or out-of-order deliveries and [redeliver missed events](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries) in order. GitHub does not retry failed deliveries automatically.
 - Premium SVG routes require a signature scoped to a source and template. Use **Copy Markdown** to get a signed URL. Presentation options remain editable. Existing signed links stay public after sign-out or unstar so readers can keep viewing published READMEs. Unsigned URLs for newly premium templates return 403. Existing users of those URLs need to copy a new link. The open-source renderer and exported files can still be used independently.
 - To run the integration test against a dedicated, migrated PostgreSQL database, set `TEST_DATABASE_URL` and run `npm test`. The test exercises Better Auth with mocked GitHub responses, webhook delivery, concurrent first visits and revocation. It skips when no test database is specified.
 
@@ -63,8 +63,8 @@ Review [GitHub’s acceptable use policies](https://docs.github.com/en/site-poli
 Open a card and choose **Copy Markdown**. Replace the example host below with your public deployment.
 
 ```md
-![Stars earned by shadcn](https://bettergh.example/user/shadcn/stars.svg)
-![Star history for shadcn-ui/ui](https://bettergh.example/image/shadcn-ui/ui/stars.svg)
+![Stars earned by shadcn](https://readmekit.example/user/shadcn/stars.svg)
+![Star history for shadcn-ui/ui](https://readmekit.example/image/shadcn-ui/ui/stars.svg)
 ```
 
 Cards have rounded corners by default. **Corner radius** changes the SVG itself, including on GitHub, and carries through to PNGs, ZIPs and README pairs. Use `?radius=0` for square corners. The radius is in SVG viewBox units. Cards default to 18 with a maximum of 48, and badges default to 5 with a maximum of 14. You can apply the same radius to all cards or all badges in the gallery or the current README.
@@ -145,8 +145,8 @@ For example, `?theme=blueprint&accent=c1f974&size=square` changes the theme, acc
 
 ## Data and limitations
 
-- [GitHub’s star history API](https://docs.github.com/en/rest/activity/starring#get-repository-star-history) returns weekly counts. BetterGH requests all pages and sums each week directly. [GitHub excludes stars that have since been removed](https://github.blog/engineering/architecture-optimization/from-2500-requests-to-24-rebuilding-star-history-without-the-stargazers/). This chart shows when current stars were added. Milestone dates are week starts.
-- When the history endpoint is unavailable or pagination fails, BetterGH uses a previously fetched snapshot if available. Otherwise it shows only the current star count. There is no synthetic history. A current count can differ from the end of a cached series.
+- [GitHub’s star history API](https://docs.github.com/en/rest/activity/starring#get-repository-star-history) returns weekly counts. ReadmeKit requests all pages and sums each week directly. [GitHub excludes stars that have since been removed](https://github.blog/engineering/architecture-optimization/from-2500-requests-to-24-rebuilding-star-history-without-the-stargazers/). This chart shows when current stars were added. Milestone dates are week starts.
+- When the history endpoint is unavailable or pagination fails, ReadmeKit uses a previously fetched snapshot if available. Otherwise it shows only the current star count. There is no synthetic history. A current count can differ from the end of a cached series.
 - GitHub supplies metadata, languages, up to 52 weeks of daily commits, contributor previews, recent commits and releases. Some fields rely on GitHub's public page data and can change if GitHub updates its website. The contributor wall features up to 12 people. Owner photos and contributor avatars are embedded in the images when available.
 - Successful public lookups are cached for one hour in memory and optionally on disk in `.next/cache/bettergh`. The app includes a public snapshot of `shadcn-ui/ui` for repository previews and fallback. Hosting layers and image proxies may cache responses longer.
 - The renderer in `lib/draw.ts` is shared by previews, downloads and the live endpoint. The browser handles PNG conversion and ZIP creation. Gallery customizations last until reload or source change. Copy an embed URL to preserve a design.
@@ -164,4 +164,4 @@ Use a Node.js host with a public HTTPS address and outbound access to GitHub and
 
 ## License
 
-[MIT](LICENSE) for BetterGH code. Technology logos come from [Simple Icons](https://github.com/simple-icons/simple-icons) ([CC0](licenses/Simple-Icons.md)) and [Devicon](https://github.com/devicons/devicon) ([MIT](licenses/Devicon.txt)) and social icons from [Remix Icon](https://github.com/Remix-Design/RemixIcon) ([Apache 2.0](licenses/Remix-Icon.txt)) via Iconify. Fonts are distributed by Fontsource under their respective licenses. Repository names, avatars, marks and content belong to their respective owners.
+[MIT](LICENSE) for ReadmeKit code. Technology logos come from [Simple Icons](https://github.com/simple-icons/simple-icons) ([CC0](licenses/Simple-Icons.md)) and [Devicon](https://github.com/devicons/devicon) ([MIT](licenses/Devicon.txt)) and social icons from [Remix Icon](https://github.com/Remix-Design/RemixIcon) ([Apache 2.0](licenses/Remix-Icon.txt)) via Iconify. Fonts are distributed by Fontsource under their respective licenses. Repository names, avatars, marks and content belong to their respective owners.
