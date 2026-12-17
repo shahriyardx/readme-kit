@@ -19,6 +19,8 @@ The app uses Next.js App Router, React, TypeScript and Tailwind CSS v4. The free
 
 Open the [README builder](http://localhost:3000/#builder) for a profile by default. Choose **Repository** for a project README, or add a card with **+** in the gallery or **Add to README** in the editor. Each GitHub profile and repository has a separate draft in this browser. Drafts are stored in local storage, including your text and image settings. They do not sync across devices.
 
+**Pull from GitHub** loads the README.md that is on GitHub now, for the profile or repository you opened. You can also type in the **Markdown** tab and click **Apply changes**. In both cases, ReadmeKit card images become cards again, and all other Markdown stays as text. **Undo** brings back your earlier draft.
+
 Search **Card library** in the builder sidebar and click a thumbnail to append it to your README. The library shows all designs supported by the current source, with unlocked cards first. Select a lock to preview a premium design and see how to unlock it. On mobile, open the navigation drawer to access the library. On desktop, select **Expand preview** to hide the editor while adding cards, then **Show section editor** to edit or reorder them.
 
 1. Choose from 14 profile starters and 8 repository starters, or start with **Blank**. Templates use free cards with available data. Undo restores the previous draft after changing templates.

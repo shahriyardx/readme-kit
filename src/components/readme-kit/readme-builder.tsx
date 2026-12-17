@@ -27,6 +27,7 @@ import {
   RiFileCopyLine,
   RiFileDownloadLine,
   RiFileTextLine,
+  RiGithubLine,
   RiImageLine,
   RiLayoutColumnLine,
   RiLayoutGridLine,
@@ -57,6 +58,7 @@ import {
   available,
   badge,
   cards,
+  isAccount,
   mix,
   type Options,
   resetOptions,
@@ -69,6 +71,7 @@ import {
   cardOptions,
   type Graphic,
   graphic,
+  importReadme,
   parseDraft,
   renderReadme,
   type Section,
@@ -334,6 +337,43 @@ export default function ReadmeBuilder({
   }
   const [address, setAddress] = useState(host);
   const [tab, setTab] = useState("preview");
+  // Markdown typed in the Markdown tab, until it is applied or discarded.
+  const [draft, setDraft] = useState<string | null>(null);
+  const [notice, setNotice] = useState("");
+  const [pulling, setPulling] = useState(false);
+  function load(markdown: string) {
+    change(importReadme(markdown));
+    setDraft(null);
+  }
+  async function pull() {
+    setPulling(true);
+    setNotice("");
+    const repo = isAccount(source)
+      ? source.name + "/" + source.name
+      : source.name;
+    try {
+      const response = await fetch(
+        "https://api.github.com/repos/" + repo + "/readme",
+        { headers: { Accept: "application/vnd.github.raw+json" } },
+      );
+      if (response.status === 404)
+        throw new Error(repo + " has no README yet.");
+      if (!response.ok)
+        throw new Error("GitHub did not send the README. Try again later.");
+      load(await response.text());
+      setNotice(
+        "Loaded README.md from " + repo + ". Undo restores your draft.",
+      );
+    } catch (error) {
+      setNotice(
+        error instanceof Error && !(error instanceof TypeError)
+          ? error.message
+          : "Could not reach GitHub. Check your connection.",
+      );
+    } finally {
+      setPulling(false);
+    }
+  }
   const raw = useRef<HTMLTextAreaElement>(null);
   const sectionList = useRef<HTMLDivElement>(null);
   const lastText = useRef("");
@@ -496,6 +536,14 @@ export default function ReadmeBuilder({
             onClick={() => setDialog("template")}
           >
             Templates
+          </Button>
+          <Button
+            variant="secondary"
+            leadingIcon={RiGithubLine}
+            disabled={pulling}
+            onClick={pull}
+          >
+            {pulling ? "Pulling…" : "Pull from GitHub"}
           </Button>
           <Button
             iconOnly
@@ -781,6 +829,11 @@ export default function ReadmeBuilder({
               {missing.join(", ")}
             </p>
           )}
+          {notice && (
+            <p role="status" className="muted">
+              {notice}
+            </p>
+          )}
           <Tabs
             selectedKey={tab}
             onSelectionChange={(key) => setTab(String(key))}
@@ -863,11 +916,30 @@ export default function ReadmeBuilder({
               <textarea
                 aria-label="README Markdown"
                 ref={raw}
-                value={markdown}
-                readOnly
-                onFocus={(e) => e.target.select()}
+                value={draft ?? markdown}
+                onChange={(e) => setDraft(e.target.value)}
+                spellCheck={false}
                 className="w-full min-h-96 rounded-xl bg-background-secondary-default p-4 font-mono text-sm"
               />
+              {draft !== null && (
+                <div className="mt-3 flex items-center justify-end gap-2">
+                  <span className="muted mr-auto">
+                    Card images become cards again. Other Markdown stays as
+                    text.
+                  </span>
+                  <Button variant="secondary" onClick={() => setDraft(null)}>
+                    Discard
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      load(draft);
+                      setNotice("");
+                    }}
+                  >
+                    Apply changes
+                  </Button>
+                </div>
+              )}
             </TabPanel>
           </Tabs>
         </section>

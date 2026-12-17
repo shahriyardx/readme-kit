@@ -6,6 +6,7 @@ import {
   cards,
   darkVariant,
   defaults,
+  fromQuery,
   groups,
   isAccount,
   maxRadius,
@@ -455,6 +456,70 @@ export function renderReadme(
     .filter(Boolean)
     .join("\n\n");
   return { markdown: missing.size ? "" : markdown, missing: [...missing] };
+}
+const cardImage = /^\/(?:user\/[^/]+|image\/[^/]+\/[^/]+)\/([a-z\d-]+)\.svg$/;
+/** The card behind an image URL, or null when the URL is not a card. */
+function cardFromUrl(value: string): Graphic | null {
+  try {
+    const url = new URL(value.replaceAll("&amp;", "&"));
+    const [, file] = url.pathname.match(cardImage) || [];
+    const slug = url.pathname.startsWith("/user/") ? "user-" + file : file;
+    const index = slugs.indexOf(slug as Graphic["slug"]);
+    return index < 0
+      ? null
+      : { slug: slugs[index], options: fromQuery(url.searchParams, index) };
+  } catch {
+    return null;
+  }
+}
+const imageTag =
+  /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?\s*\)|<img\b[^>]*?\bsrc="([^"]+)"[^>]*>/gi;
+/**
+ * Turn README Markdown back into builder sections. A line made only of card
+ * images becomes a card row and a lone "---" a divider; everything else is
+ * kept word for word as text sections.
+ */
+export function importReadme(markdown: string): Section[] {
+  const result: Section[] = [];
+  const id = () => "import-" + result.length;
+  let text: string[] = [];
+  let fenced = false;
+  const flush = () => {
+    const value = text.join("\n").trim();
+    if (value) result.push({ id: id(), kind: "text", text: value });
+    text = [];
+  };
+  for (const line of markdown.replace(/\r\n?/g, "\n").split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+    if (
+      !fenced &&
+      /^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line) &&
+      !text.at(-1)?.trim()
+    ) {
+      flush();
+      result.push({ id: id(), kind: "divider" });
+      continue;
+    }
+    // Dark-mode <source> tags repeat the card, so only the <img> counts.
+    const images = fenced
+      ? ""
+      : line.replace(/<\/?picture>|<source\b[^>]*>/gi, "");
+    const items = [...images.matchAll(imageTag)].map((m) =>
+      cardFromUrl(m[1] || m[2]),
+    );
+    if (
+      items.length &&
+      items.every(Boolean) &&
+      !images.replace(imageTag, "").trim()
+    ) {
+      flush();
+      result.push({ id: id(), kind: "cards", items: items as Graphic[] });
+      continue;
+    }
+    text.push(line);
+  }
+  flush();
+  return result;
 }
 export function parseDraft(json: string): Section[] {
   const blocks = JSON.parse(json);

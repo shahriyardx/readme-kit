@@ -14,6 +14,7 @@ import {
 import {
   availableCards,
   graphic,
+  importReadme,
   parseDraft,
   renderReadme,
   type Section,
@@ -322,4 +323,37 @@ test("dark mode swaps light card styles for dark readers and leaves dark styles 
   assert.match(dark, /^!\[/);
   assert.equal(pair.match(/<picture>/g)?.length, 2);
   assert.equal(pair.match(/width="49%"/g)?.length, 2);
+});
+test("imported README Markdown renders back to the same Markdown", () => {
+  const embed = (i: number, o: Options) => imagePath(example.name, i, o);
+  for (const source of [example, profile]) {
+    for (const n of templates(source).keys()) {
+      for (const dark of [false, true]) {
+        const { markdown } = renderReadme(
+          source,
+          starter(source, n),
+          host,
+          embed,
+          dark,
+        );
+        const back = importReadme(markdown);
+        assert.deepEqual(parseDraft(JSON.stringify(back)), back);
+        assert.equal(
+          renderReadme(source, back, host, embed, dark).markdown,
+          markdown,
+        );
+      }
+    }
+  }
+  const own = "Hi\n\n```\n---\n![x](https://a.org/user/dev/stars.svg)\n```";
+  assert.deepEqual(
+    importReadme(own).map((b) => b.kind),
+    ["text"],
+  );
+  assert.deepEqual(
+    importReadme(
+      "Intro\n\n---\n\n![Stars](https://x.dev/user/dev/stars.svg?theme=signal) ![Pic](https://x.dev/me.png)",
+    ).map((b) => b.kind),
+    ["text", "divider", "text"],
+  );
 });
