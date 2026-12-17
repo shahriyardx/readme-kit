@@ -235,9 +235,6 @@ small {
 .formats button div span {
   @apply block text-caption-1-regular text-text-secondary;
 }
-.accessPanel h3 {
-  @apply flex gap-2 text-title-3-medium items-center;
-}
 .studio {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 316px;

@@ -1,15 +1,61 @@
-import {
-  ArrowRight,
-  CircleCheck,
-  ExternalLink,
-  LogOut,
-  Star,
-} from "lucide-react";
+import { ArrowRight, Check, ExternalLink } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button, ButtonLink } from "@/components/base/buttons/button";
 import { SocialButton } from "@/components/base/social-button/social-button";
 import { Dialog, Picture } from "@/components/readme-kit/design";
 import { type Access, project, projectUrl, starDesigns } from "@/lib/access";
 import { cards, type Options, type Source } from "@/lib/model";
+
+const freeDesigns = cards.length - starDesigns.size;
+
+/** One step of the unlock: done, the one to do now, or still to come. */
+function Step({
+  n,
+  state,
+  title,
+  detail,
+}: {
+  n: number;
+  state: "done" | "current" | "next";
+  title: ReactNode;
+  detail?: ReactNode;
+}) {
+  return (
+    <li className="flex gap-3">
+      <span
+        className={
+          "mt-px grid size-6 shrink-0 place-items-center rounded-full text-caption-1-medium " +
+          (state === "done"
+            ? "bg-green-600 text-white"
+            : state === "current"
+              ? "border-[1.5px] border-accent-600 text-accent-600"
+              : "border border-border-button-default text-text-secondary")
+        }
+      >
+        {state === "done" ? (
+          <Check size={14} strokeWidth={3} aria-label="Done" />
+        ) : (
+          n
+        )}
+      </span>
+      <span className="min-w-0">
+        <span
+          className={
+            "block text-body-medium " +
+            (state === "next" ? "text-text-secondary" : "")
+          }
+        >
+          {title}
+        </span>
+        {detail && (
+          <span className="block text-caption-1-regular text-text-secondary">
+            {detail}
+          </span>
+        )}
+      </span>
+    </li>
+  );
+}
 
 /** Sign in, star the project and see the account's premium access. */
 export function AccessDialog({
@@ -44,18 +90,15 @@ export function AccessDialog({
   use: () => void;
   browseFree: () => void;
 }) {
+  const signedIn = !!viewer.login;
+  const starred = !!viewer.starred;
+  const waiting = (checking && !viewer.source) || loading;
   return (
     <Dialog
       close={close}
-      name={
-        target !== null
-          ? cards[target]
-          : viewer.login
-            ? "Your GitHub account"
-            : "Sign in with GitHub"
-      }
+      name={target !== null ? "Unlock " + cards[target] : "Premium designs"}
     >
-      <div className="accessPanel flex flex-col gap-4">
+      <div className="accessPanel flex flex-col gap-5">
         {target !== null && (
           <div className="grid place-items-center">
             <Picture
@@ -66,65 +109,69 @@ export function AccessDialog({
             />
           </div>
         )}
-        {(checking && !viewer.source) || loading ? (
-          <p role="status">Loading your account…</p>
-        ) : viewer.starred ? (
-          <>
-            <h3>
-              <CircleCheck /> All designs unlocked
-            </h3>
-            <p>
-              Signed in as <b>@{viewer.login}</b>. Thanks for starring
-              ReadmeKit!
-            </p>
-            {target !== null && (
-              <Button className="h-10" onClick={use}>
-                Use this design <ArrowRight />
-              </Button>
-            )}
-          </>
+        {waiting ? (
+          <p role="status" className="text-text-secondary">
+            Checking your GitHub account…
+          </p>
+        ) : viewer.configured === false && !signedIn ? (
+          <p className="setup" role="status">
+            GitHub sign-in isn’t set up on this site yet. The {freeDesigns} free
+            designs work without it.
+          </p>
         ) : (
           <>
-            <h3>
-              <Star fill="#ffce60" /> Unlock {starDesigns.size} more designs
-            </h3>
-            <p>
-              {viewer.login ? "Star " : "Sign in and star "}
-              <a href={projectUrl} target="_blank" rel="noreferrer">
-                {project}
-              </a>{" "}
-              on GitHub. Premium unlocks automatically. You can use{" "}
-              {cards.length - starDesigns.size} free designs without an account.
+            <p className="text-title-3-medium">
+              {starred
+                ? "All " + starDesigns.size + " premium designs are unlocked"
+                : "One GitHub star unlocks all " +
+                  starDesigns.size +
+                  " premium designs"}
             </p>
-            {viewer.login ? (
-              <>
-                <p>
-                  Signed in as <b>@{viewer.login}</b>
-                </p>
+            <ol className="flex flex-col gap-3">
+              <Step
+                n={1}
+                state={signedIn ? "done" : "current"}
+                title="Sign in with GitHub"
+                detail={signedIn && <>Signed in as @{viewer.login}</>}
+              />
+              <Step
+                n={2}
+                state={starred ? "done" : signedIn ? "current" : "next"}
+                title={"Star " + project}
+                detail={
+                  starred
+                    ? "Starred. Thanks for the support."
+                    : signedIn &&
+                      "Already starred? This window updates once GitHub confirms it."
+                }
+              />
+            </ol>
+            {starred ? (
+              target !== null && (
+                <Button
+                  className="h-10"
+                  onClick={use}
+                  trailingIcon={ArrowRight}
+                >
+                  Use this design
+                </Button>
+              )
+            ) : signedIn ? (
+              viewer.error ? (
+                <Button variant="secondary" onClick={() => check()}>
+                  Check again
+                </Button>
+              ) : (
                 <ButtonLink
+                  className="h-10"
                   href={projectUrl}
                   target="_blank"
                   rel="noreferrer"
-                  leadingIcon={Star}
                   trailingIcon={ExternalLink}
                 >
                   Star on GitHub
                 </ButtonLink>
-                <p role="status">
-                  Already starred? This window updates when GitHub confirms your
-                  star.
-                </p>
-                {viewer.error && (
-                  <Button variant="secondary" onClick={() => check()}>
-                    Try again
-                  </Button>
-                )}
-              </>
-            ) : viewer.configured === false ? (
-              <p className="setup" role="status">
-                GitHub sign-in hasn’t been configured on this site yet. The free
-                designs are ready to use.
-              </p>
+              )
             ) : viewer.configured ? (
               <SocialButton
                 brand="github"
@@ -147,29 +194,35 @@ export function AccessDialog({
           </>
         )}
         {(viewer.error || authError) && (
-          <p role="alert">{viewer.error || authError}</p>
+          <p role="alert" className="text-text-error-primary">
+            {viewer.error || authError}
+          </p>
         )}
-        {viewer.login ? (
-          <button
-            type="button"
-            className="reset text-body-medium text-text-secondary inline-flex items-center justify-center gap-2"
-            disabled={checking}
-            onClick={async () => {
-              await check(true);
-              close();
-            }}
-          >
-            <LogOut size={16} />
-            Sign out
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="reset text-body-medium text-text-secondary inline-flex items-center justify-center gap-2"
-            onClick={browseFree}
-          >
-            Browse free designs
-          </button>
+        {(!starred || signedIn) && (
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-body-medium text-text-secondary">
+            {!starred && (
+              <button
+                type="button"
+                className="reset hover:text-text-primary"
+                onClick={browseFree}
+              >
+                Use the {freeDesigns} free designs instead
+              </button>
+            )}
+            {signedIn && (
+              <button
+                type="button"
+                className="reset hover:text-text-primary"
+                disabled={checking}
+                onClick={async () => {
+                  await check(true);
+                  close();
+                }}
+              >
+                Sign out
+              </button>
+            )}
+          </div>
         )}
       </div>
     </Dialog>
