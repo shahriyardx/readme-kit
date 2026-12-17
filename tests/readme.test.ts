@@ -6,8 +6,10 @@ import {
   type Account,
   defaults,
   imagePath,
+  type Options,
   type Source,
   slugs,
+  themes,
 } from "../src/lib/model";
 import {
   availableCards,
@@ -286,4 +288,38 @@ test("the README card library respects source, access, search, and pair eligibil
     availableCards(example, () => true, ""),
     every,
   );
+});
+test("dark mode swaps light card styles for dark readers and leaves dark styles alone", () => {
+  const free = slugs.findIndex((_, i) => !needsStar(i) && i > 0);
+  const paper = { ...defaults(themes.indexOf("Paper")), accent: "#123456" };
+  const signal = defaults(themes.indexOf("Signal"));
+  const blocks: Section[] = [
+    { id: "light", kind: "cards", items: [graphic(free, paper)] },
+    { id: "dark", kind: "cards", items: [graphic(free, signal)] },
+    {
+      id: "pair",
+      kind: "cards",
+      items: [graphic(0, paper), graphic(free, paper)],
+    },
+  ];
+  const embed = (i: number, o: Options) => imagePath(example.name, i, o);
+  const plain = renderReadme(example, blocks, host, embed).markdown;
+  assert.doesNotMatch(plain, /<picture>/);
+
+  const [light, dark, pair] = renderReadme(
+    example,
+    blocks,
+    host,
+    embed,
+    true,
+  ).markdown.split("\n\n");
+  assert.match(
+    light,
+    /^<picture><source media="\(prefers-color-scheme: dark\)" srcset="[^"]*theme=espresso[^"]*" \/><img alt="[^"]+" src="[^"]*theme=paper[^"]*accent=123456[^"]*" \/><\/picture>$/,
+  );
+  // The dark version drops the custom accent picked for a light background.
+  assert.doesNotMatch(light.split("<img")[0], /accent=/);
+  assert.match(dark, /^!\[/);
+  assert.equal(pair.match(/<picture>/g)?.length, 2);
+  assert.equal(pair.match(/width="49%"/g)?.length, 2);
 });

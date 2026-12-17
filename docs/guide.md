@@ -67,6 +67,8 @@ Open a card and choose **Copy Markdown**. Replace the example host below with yo
 ![Star history for shadcn-ui/ui](https://readmekit.example/image/shadcn-ui/ui/stars.svg)
 ```
 
+**Dark mode cards** is on by default in the builder and the copy box. Cards in a light style (Paper, Mono, Print, Alpine and Bloom) export as a `<picture>` with a matching dark style, so GitHub shows the dark version to readers who use dark mode. Dark styles stay the same in both modes. The dark version uses its style's own accent. Turn the option off to export plain Markdown images.
+
 Cards have rounded corners by default. **Corner radius** changes the SVG itself, including on GitHub, and carries through to PNGs, ZIPs and README pairs. Use `?radius=0` for square corners. The radius is in SVG viewBox units. Cards default to 18 with a maximum of 48, and badges default to 5 with a maximum of 14. You can apply the same radius to all cards or all badges in the gallery or the current README.
 
 SVG URLs preserve custom text, accents and sizes. Readers see cached GitHub data as it refreshes. Downloaded files keep the numbers from when they were saved. Animated cards retain motion in SVG and use a static frame in PNG.

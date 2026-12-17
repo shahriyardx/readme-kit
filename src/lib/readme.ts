@@ -4,6 +4,7 @@ import {
   available,
   badge,
   cards,
+  darkVariant,
   defaults,
   groups,
   isAccount,
@@ -393,11 +394,39 @@ export function cardOptions(row: Graphic[], item: Graphic): Options {
     ? { ...item.options, size: "pair" }
     : item.options;
 }
+const attribute = (url: string) => url.replaceAll("&", "&amp;");
+/**
+ * README markup for one image. With darkUrl, GitHub shows that image to
+ * readers in dark mode. Plain Markdown is used when no HTML is needed.
+ */
+export function imageMarkup(
+  alt: string,
+  url: string,
+  { darkUrl = "", width = "", html = false } = {},
+) {
+  if (!darkUrl && !width && !html) return "![" + alt + "](" + url + ")";
+  const img =
+    "<img" +
+    (width ? ' width="' + width + '"' : "") +
+    ' alt="' +
+    alt +
+    '" src="' +
+    attribute(url) +
+    '" />';
+  return darkUrl
+    ? '<picture><source media="(prefers-color-scheme: dark)" srcset="' +
+        attribute(darkUrl) +
+        '" />' +
+        img +
+        "</picture>"
+    : img;
+}
 export function renderReadme(
   source: Source,
   blocks: Section[],
   origin: string,
   embed: (i: number, o: Options) => string,
+  darkMode = false,
 ) {
   const missing = new Set<string>();
   const markdown = blocks
@@ -409,23 +438,17 @@ export function renderReadme(
       return section.items
         .map((item) => {
           const i = slugs.indexOf(item.slug);
-          const path =
-            available(source, i) && embed(i, cardOptions(section.items, item));
+          const options = cardOptions(section.items, item);
+          const path = available(source, i) && embed(i, options);
           if (!path) {
             missing.add(cards[i] || item.slug);
             return "";
           }
-          const label = cards[i] + " for " + source.name;
-          const url = origin + path;
-          if (section.items.length === 1 || badge(i))
-            return "![" + label + "](" + url + ")";
-          return (
-            '<img width="49%" alt="' +
-            label +
-            '" src="' +
-            url.replaceAll("&", "&amp;") +
-            '" />'
-          );
+          const dark = darkMode && darkVariant(options);
+          return imageMarkup(cards[i] + " for " + source.name, origin + path, {
+            darkUrl: dark ? origin + embed(i, dark) : "",
+            width: section.items.length === 1 || badge(i) ? "" : "49%",
+          });
         })
         .join(" ");
     })

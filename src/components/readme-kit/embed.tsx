@@ -1,40 +1,56 @@
 import { Check, CodeXml, Copy } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/base/buttons/button";
+import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { Input } from "@/components/base/input/input";
 import {
   SegmentedControl,
   SegmentedControlItem,
 } from "@/components/base/segmented-control/segmented-control";
+import { imageMarkup } from "@/lib/readme";
+
+type Image = {
+  path: string;
+  name: string;
+  /** The card's dark-mode version, when its style is light. */
+  darkPath?: string;
+};
 
 export function Embed({
   path,
   name,
+  darkPath,
   second,
-}: {
-  path: string;
-  name: string;
-  second?: { path: string; name: string };
-}) {
+}: Image & { second?: Image }) {
   const [tab, setTab] = useState(0),
     [copied, setCopied] = useState("");
+  // Shared with the README builder's "Dark mode cards" setting.
+  const [darkCards, setDarkCards] = useState(() => {
+    try {
+      return localStorage.getItem("bettergh:dark-cards") !== "off";
+    } catch {
+      return true;
+    }
+  });
+  function toggleDarkCards(on: boolean) {
+    setDarkCards(on);
+    try {
+      localStorage.setItem("bettergh:dark-cards", on ? "on" : "off");
+    } catch {}
+  }
   const ref = useRef<HTMLInputElement>(null);
-  const url = window.location.origin + path;
-  const pairImage = (label: string, src: string) =>
-    '<img width="49%" alt="' +
-    label +
-    '" src="' +
-    src.replaceAll("&", "&amp;") +
-    '" />';
+  const origin = window.location.origin;
+  const markup = (image: Image, width = "", html = false) =>
+    imageMarkup(image.name, origin + image.path, {
+      darkUrl: darkCards && image.darkPath ? origin + image.darkPath : "",
+      width,
+      html,
+    });
+  const image = { path, name, darkPath };
+  const hasDark = !!(darkPath || second?.darkPath);
   const value = second
-    ? pairImage(name, url) +
-      " " +
-      pairImage(second.name, window.location.origin + second.path)
-    : [
-        "![" + name + "](" + url + ")",
-        '<img src="' + url.replaceAll("&", "&amp;") + '" alt="' + name + '" />',
-        url,
-      ][tab];
+    ? markup(image, "49%") + " " + markup(second, "49%")
+    : [markup(image), markup(image, "", true), origin + path][tab];
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
@@ -89,6 +105,11 @@ export function Embed({
             : "Copy " + (second ? "pair" : ["Markdown", "HTML", "URL"][tab])}
         </Button>
       </div>
+      {hasDark && (second || tab < 2) && (
+        <Checkbox isSelected={darkCards} onChange={toggleDarkCards}>
+          Add a dark version for GitHub dark mode
+        </Checkbox>
+      )}
       {["localhost", "127.0.0.1", "[::1]"].includes(
         window.location.hostname,
       ) && <small>Local preview link. Public READMEs need a hosted URL.</small>}

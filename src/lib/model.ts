@@ -183,6 +183,20 @@ export const palettes = [
   ["#071412", "#d6ffdf", "#5df895"],
   ["#15120e", "#f4ede1", "#69c29a"],
 ];
+// The dark style GitHub shows dark-mode readers in place of each light style.
+const darkPartners: Record<string, string> = {
+  Paper: "Espresso",
+  Mono: "Signal",
+  Print: "Sunset",
+  Alpine: "Blueprint",
+  Bloom: "Pixel",
+};
+/** Options for a card's dark-mode version, or null when its style is already dark. */
+export function darkVariant(o: Options): Options | null {
+  const partner = darkPartners[themes[o.theme]];
+  // A custom accent was picked for a light background, so use the partner's own.
+  return partner ? { ...o, theme: themes.indexOf(partner), accent: "" } : null;
+}
 export function defaultTheme(index: number, layout?: Layout) {
   return layout === "editorial" ? themes.indexOf("Espresso") : mix[index];
 }

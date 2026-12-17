@@ -317,6 +317,21 @@ export default function ReadmeBuilder({
       localStorage.setItem("bettergh:host", origin);
     } catch {}
   }
+  // Light-style cards get a dark version for GitHub's dark mode. On by default.
+  const [darkCards, setDarkCards] = useState(() => {
+    try {
+      return localStorage.getItem("bettergh:dark-cards") !== "off";
+    } catch {
+      return true;
+    }
+  });
+  function toggleDarkCards(on: boolean) {
+    setDarkCards(on);
+    setCopied(false);
+    try {
+      localStorage.setItem("bettergh:dark-cards", on ? "on" : "off");
+    } catch {}
+  }
   const [address, setAddress] = useState(host);
   const [tab, setTab] = useState("preview");
   const raw = useRef<HTMLTextAreaElement>(null);
@@ -374,7 +389,13 @@ export default function ReadmeBuilder({
       setIssue("Browser storage unavailable. Copy your README before leaving.");
     }
   }, [blocks, store, issue]);
-  const { markdown, missing } = renderReadme(source, blocks, host, embed);
+  const { markdown, missing } = renderReadme(
+    source,
+    blocks,
+    host,
+    embed,
+    darkCards,
+  );
   function pick(row = "") {
     setPairRow(row);
     setQuery("");
@@ -711,6 +732,15 @@ export default function ReadmeBuilder({
               Live preview
             </span>
             <div className="flex items-center gap-2">
+              <Checkbox
+                className="whitespace-nowrap"
+                isSelected={darkCards}
+                onChange={toggleDarkCards}
+              >
+                <span title="Light-style cards switch to a matching dark style for readers who use GitHub in dark mode">
+                  Dark mode cards
+                </span>
+              </Checkbox>
               <Button
                 size="small"
                 variant="secondary"

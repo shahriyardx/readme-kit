@@ -61,6 +61,7 @@ import {
   available,
   badge,
   cards,
+  darkVariant,
   defaults,
   defaultTheme,
   groups,
@@ -398,6 +399,10 @@ export default function Gallery() {
   const second =
     other < 0 ? undefined : { ...options[other], size: "pair" as const };
 
+  const darkPath = (index: number, options: Options) => {
+    const dark = darkVariant(options);
+    return dark ? embed(index, dark) : undefined;
+  };
   const styleSample =
     visible.find((index) => !badge(index)) ??
     ready.find((index) => !badge(index)) ??
@@ -971,11 +976,13 @@ export default function Gallery() {
                       ? {
                           path: embed(other, second),
                           name: cards[other] + " for " + repo.name,
+                          darkPath: darkPath(other, second),
                         }
                       : undefined
                   }
                   path={embed(i, o)}
                   name={cards[i] + " for " + repo.name}
+                  darkPath={darkPath(i, o)}
                 />
                 {second && (
                   <small>Downloads include both cards as a ZIP.</small>
