@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 374" width="1280" height="374" role="img" aria-labelledby="title">
+  <title id="title">ReadmeKit</title>
+  <defs>
+    <clipPath id="frame"><rect width="1280" height="374" rx="28"/></clipPath>
+    <clipPath id="sunset"><rect width="306" height="306" rx="64"/></clipPath>
+    <clipPath id="growth"><rect y="326" width="306" height="146" rx="73"/></clipPath>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.25" fill="#D9D8D2"/>
+    </pattern>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#151071"/>
+      <stop offset=".46" stop-color="#6253F1"/>
+      <stop offset=".75" stop-color="#F692A8"/>
+      <stop offset="1" stop-color="#FFBD68"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#FFF8D7"/>
+      <stop offset="1" stop-color="#FFAF54"/>
+    </linearGradient>
+    <pattern id="chart" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#274837" stroke-width="2"/>
+    </pattern>
+    <g id="row">
+      <rect width="23" height="23" rx="5"/>
+      <rect x="29" width="23" height="23" rx="5"/>
+      <rect x="58" width="23" height="23" rx="5"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="374" fill="#F7F6F2"/>
+    <rect width="1280" height="374" fill="url(#dots)"/>
+    <g transform="translate(69 139) scale(3)">
+      <rect x="1" y="1" width="19" height="19" rx="4"/>
+      <rect x="22" y="1" width="9" height="19" rx="4.5"/>
+      <rect x="1" y="22" width="19" height="9" rx="4.5"/>
+      <circle cx="26.5" cy="26.5" r="4.5"/>
+    </g>
+    <text x="187" y="222" textLength="482" lengthAdjust="spacingAndGlyphs" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="100" letter-spacing="-4.5" fill="#111114">ReadmeKit</text>
+    <g transform="translate(758 -44) scale(.92) rotate(-12 236 236)">
+      <g clip-path="url(#sunset)">
+        <rect width="306" height="306" fill="url(#sky)"/>
+        <g fill="#FFF9E3">
+          <circle cx="60" cy="72" r="2"/><circle cx="108" cy="118" r="2"/>
+          <circle cx="265" cy="66" r="1.8"/><circle cx="134" cy="55" r="1.6"/>
+          <path d="M75 95l2 9 9 2-9 2-2 9-2-9-9-2 9-2zm99-42 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+        </g>
+        <circle cx="210" cy="154" r="57" fill="url(#sun)"/>
+        <path fill="#B678CD" d="M0 180Q60 139 134 180T310 145V310H0Z"/>
+        <path fill="#7550CE" d="M0 151C105 154 166 264 310 155V310H0Z"/>
+        <path fill="#5032B0" d="M0 228C114 242 179 159 310 213V310H0Z"/>
+        <path fill="#302078" d="M0 198C100 197 179 294 310 214V310H0Z"/>
+        <path fill="#191445" d="M0 230C127 322 237 192 310 249V310H0Z"/>
+      </g>
+      <rect x="326" width="146" height="306" rx="73" fill="#DDD7FF"/>
+      <g transform="translate(358.5 39)" fill="#B5A8FF">
+        <use href="#row"/><use href="#row" y="29"/><use href="#row" y="58"/>
+        <use href="#row" y="87"/><use href="#row" y="116"/><use href="#row" y="145"/>
+        <use href="#row" y="174"/><use href="#row" y="203"/>
+        <g fill="#8D75FF">
+          <rect y="29" width="23" height="23" rx="5"/>
+          <rect x="58" y="58" width="23" height="23" rx="5"/>
+          <rect x="29" y="116" width="23" height="23" rx="5"/>
+          <rect y="145" width="23" height="23" rx="5"/>
+          <rect x="58" y="203" width="23" height="23" rx="5"/>
+        </g>
+        <g fill="#5536ED">
+          <rect x="29" y="29" width="23" height="23" rx="5"/>
+          <rect y="87" width="23" height="23" rx="5"/>
+          <rect x="58" y="116" width="23" height="23" rx="5"/>
+          <rect x="29" y="174" width="23" height="23" rx="5"/>
+        </g>
+      </g>
+      <g clip-path="url(#growth)">
+        <rect y="326" width="306" height="146" fill="#10271C"/>
+        <rect y="326" width="306" height="146" fill="url(#chart)"/>
+        <path d="M-8 431H54L84 400H124L143 381H183L212 352H238" stroke="#AEFF7E" fill="none" stroke-width="6"/>
+        <circle cx="238" cy="352" r="15" fill="#AEFF7E" opacity=".25"/>
+        <circle cx="238" cy="352" r="8" fill="#AEFF7E"/>
+      </g>
+      <circle cx="399" cy="399" r="73" fill="#FFB441"/>
+      <path fill="#241607" d="m399 355 13 27 30 4-22 21 6 30-27-14-27 14 5-30-21-21 30-4z"/>
+    </g>
+  </g>
+</svg>
